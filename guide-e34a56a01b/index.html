@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta name="robots" content="noindex,nofollow">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lance ta zone WiFi rentable</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800&family=Inter:wght@400;600&family=JetBrains+Mono:wght@400&display=swap">
+<style>
+/* VOICE everyday: a calm, friendly how-to book a beginner reads on a phone
+   IDEA a printed pocket guide from the BLESS MAX brand: black-and-gold cover, chapters, margin tips
+   PICTURE the cover band with the real zone photo and the WiFi mark; then the real captures, each framed like a book plate
+   COLOUR warm paper ground, ink black, BLESS gold as the one accent; night = same book on black
+   TYPE Montserrat 800 for titles, Inter for reading, JetBrains Mono for commands
+   LAYOUT one reading column (max 760px) with wide figures; chapter bands full width; on phone, one column */
+:root{color-scheme:light dark;--bg:light-dark(#FBF8F1,#13110D);--ink:light-dark(#1C1A15,#F3ECDB);--muted:light-dark(#57513F,#C9BFA6);--panel:light-dark(#FFFFFF,#1D1A14);--line:light-dark(#E6DBBE,#3A3428);--gold:#D4AF37;--goldink:light-dark(#76600F,#E5C35A);--tint:light-dark(#FFF6DC,#2A2416);--night:#1C1A15}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 Inter,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Montserrat,Arial,sans-serif;line-height:1.1;letter-spacing:-.015em;text-wrap:balance;margin:0}
+p{margin:0 0 1em}
+img{max-width:100%;display:block}
+.wrap{max-width:780px;margin:0 auto;padding:0 max(5vw,16px)}
+.wide{max-width:1100px;margin:0 auto;padding:0 max(5vw,16px)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<style>
+#bar{position:fixed;top:0;left:0;height:4px;width:0;background:var(--gold);z-index:20}
+.cover{background:var(--night);color:#F3ECDB;padding:clamp(40px,7vw,96px) 0 clamp(40px,6vw,80px)}
+.cover .grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
+.brand{font:700 15px/1 Montserrat,Arial,sans-serif;color:var(--gold);margin-bottom:22px}
+.cover h1{font-size:clamp(34px,4.4vw,54px);color:#FBF8F1;font-weight:800}
+.cover h1 span{color:var(--gold)}
+.cover .sub{font-size:19px;color:#D9D0B8;margin:22px 0 28px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:28px}
+.facts span{border:1px solid #4A4232;border-radius:999px;padding:7px 14px;font-size:15px;color:#F3ECDB;white-space:nowrap}
+.author{font-size:16px;color:#D9D0B8}.author b{color:#FBF8F1}
+.plate{position:relative;border-radius:22px;overflow:hidden;border:1px solid #4A4232;background:#2A261D}
+.plate img{width:100%;aspect-ratio:484/212;object-fit:cover}
+.plate .mark{display:flex;align-items:center;gap:16px;padding:18px 20px;font-size:15px;color:#D9D0B8}
+.plate svg{flex:none}
+.paths{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:24px}
+.paths a{display:block;padding:16px 18px;border-radius:16px;background:#2A261D;border:1px solid #4A4232;color:#F3ECDB;text-decoration:none;min-height:44px}
+.paths a:hover,.paths a:focus-visible{border-color:var(--gold);outline:none}
+.paths b{display:block;font:700 17px Montserrat,Arial,sans-serif;color:var(--gold);margin-bottom:4px}
+.paths span{font-size:15px;color:#D9D0B8}
+@media(max-width:560px){.paths{grid-template-columns:1fr}}
+.cta{display:inline-block;margin-top:6px;background:var(--gold);color:#1C1A15;font:700 16px Montserrat,Arial,sans-serif;padding:14px 24px;border-radius:12px;text-decoration:none;min-height:44px}
+@media(max-width:820px){.cover .grid{grid-template-columns:1fr}}
+</style>
+<div id="bar" aria-hidden="true"></div>
+<header class="cover">
+ <div class="wide grid">
+  <div>
+   <p class="brand">BLESS MAX · Guide pratique</p>
+   <h1>Zone WiFi&#160;: lance la tienne ou <span>installe-la pour les autres</span></h1>
+   <p class="sub">Forme-toi pour installer des zones WiFi payantes avec MikroTik, tickets et Mobile Money, et en vivre. N'importe quelle connexion internet convient. Tout est expliqué pas à pas, avec les vraies captures d'une zone qui fonctionne.</p>
+   <div class="paths">
+    <a href="#ch1"><b>Je veux ma propre zone</b><span>Chapitres 1 à 7 : calculer, installer, vendre, gérer.</span></a>
+    <a href="#ch8"><b>Je veux installer pour des clients</b><span>Chapitres 2 à 7, puis le chapitre 8 : trouver des clients, fixer ses prix, suivre.</span></a>
+   </div>
+   <div class="facts"><span>8 chapitres</span><span>19 captures réelles</span><span>Commandes à copier</span><span>Devis type</span></div>
+   <p class="author">Par <b>Maxime AKIYO</b>, fondateur de la zone Bless STARLINK</p>
+  </div>
+  <figure class="plate" style="margin:0">
+   <img src="img/photo.jpg" alt="Une cliente sourit en regardant son téléphone dans une rue animée" width="484" height="212">
+   <figcaption class="mark">
+    <svg width="44" height="44" viewBox="0 0 44 44" aria-hidden="true"><path d="M6 18a23 23 0 0 1 32 0M12 24a15 15 0 0 1 20 0M18 30a7 7 0 0 1 8 0" fill="none" stroke="#D4AF37" stroke-width="4" stroke-linecap="round"/><circle cx="22" cy="36" r="3.4" fill="#D4AF37"/></svg>
+    <span>Le client paie avec son téléphone et se connecte tout seul. C'est ce que tu vas construire.</span>
+   </figcaption>
+  </figure>
+ </div>
+</header>
+
+<style>
+.toc{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.toc .row{display:flex;gap:6px;overflow-x:auto;padding:10px max(5vw,16px);max-width:1100px;margin:0 auto;scrollbar-width:none}
+.toc a{flex:none;color:var(--muted);text-decoration:none;font:600 14px Inter,Arial,sans-serif;padding:9px 14px;border-radius:999px;min-height:40px;display:flex;align-items:center}
+.toc a.on{background:var(--ink);color:var(--bg)}
+@media(max-width:900px){.toc{position:static}}
+</style>
+<nav class="toc" aria-label="Chapitres"><div class="row">
+ <a href="#sommaire">Sommaire</a><a href="#ch1">1 · Business</a><a href="#ch2">2 · Matériel</a><a href="#ch3">3 · MikroTik</a><a href="#ch4">4 · Tickets</a><a href="#ch5">5 · Vitesse</a><a href="#ch6">6 · Vendre en ligne</a><a href="#ch7">7 · Au quotidien</a><a href="#ch8">8 · Installer pour les autres</a><a href="#checklist">Checklist</a>
+</div></nav>
+
+<style>
+.sec{padding:clamp(40px,6vw,72px) 0}
+.chapter{border-top:1px solid var(--line)}
+.chap-head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:end;margin-bottom:28px}
+.chap-num{font:800 clamp(64px,9vw,104px)/.85 Montserrat,Arial,sans-serif;color:var(--gold)}
+.kicker{font:700 15px Montserrat,Arial,sans-serif;color:var(--goldink);margin-bottom:8px}
+.sec h2{font-size:clamp(30px,4.4vw,44px)}
+.sec h3{font-size:22px;margin:36px 0 12px}
+.lead{font-size:19px;color:var(--muted)}
+.toc-list{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:10px}
+.toc-list a{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:12px;align-items:baseline;padding:16px 18px;border:1px solid var(--line);border-radius:16px;background:var(--panel);color:var(--ink);text-decoration:none}
+.toc-list b{font:800 22px Montserrat,Arial,sans-serif;color:var(--goldink)}
+.toc-list span{font-weight:600}.toc-list small{display:block;color:var(--muted);font-size:15px;font-weight:400}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:24px 0}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:20px}
+.card h3{margin:0 0 6px;font-size:18px}.card p{margin:0;font-size:16px;color:var(--muted)}
+@media(max-width:700px){.cards{grid-template-columns:1fr}}
+</style>
+<main>
+<section class="sec" id="sommaire"><div class="wrap">
+ <p class="kicker">Avant de commencer</p>
+ <h2>À la fin du guide, tu sais monter une zone qui encaisse toute seule</h2>
+ <p class="lead" style="margin-top:16px">Pour ta propre zone ou pour celle d'un client, le travail est le même : on calcule, on branche, on configure, puis on vend. Le chapitre 8 ajoute ce qu'il faut pour en faire un métier. Lis le guide une fois en entier, puis garde-le ouvert à côté de Winbox pendant l'installation.</p>
+ <div class="cards">
+  <div class="card"><h3>Choisir et calculer</h3><p>Le matériel, les prix et le nombre de tickets à vendre pour être rentable.</p></div>
+  <div class="card"><h3>Installer le MikroTik</h3><p>Le portail de connexion, les tickets et une vitesse partagée équitablement.</p></div>
+  <div class="card"><h3>Encaisser en ligne</h3><p>MTN, Moov et Celtiis : le client paie et se connecte tout seul.</p></div>
+ </div>
+ <ol class="toc-list">
+  <li><a href="#ch1"><b>1</b><span>Le business de la zone WiFi<small>Tarifs, budget de départ, calcul de rentabilité</small></span></a></li>
+  <li><a href="#ch2"><b>2</b><span>Matériel et installation<small>Branchement, box, bornes WiFi, câbles</small></span></a></li>
+  <li><a href="#ch3"><b>3</b><span>Configurer le MikroTik pas à pas<small>9 étapes avec Winbox et les commandes à copier</small></span></a></li>
+  <li><a href="#ch4"><b>4</b><span>Les tickets<small>Profils, génération, suivi</small></span></a></li>
+  <li><a href="#ch5"><b>5</b><span>Vitesse et partage équitable<small>Limite par client et file commune</small></span></a></li>
+  <li><a href="#ch6"><b>6</b><span>Vendre en ligne et encaisser<small>Bless Ticket WiFi et Mobile Money</small></span></a></li>
+  <li><a href="#ch7"><b>7</b><span>Gérer au quotidien<small>Ventes, stock, pannes, gestion à distance</small></span></a></li>
+  <li><a href="#ch8"><b>8</b><span>Installer des zones pour tes clients<small>Trouver des clients, prix, devis type, remise et maintenance</small></span></a></li>
+  <li><a href="#checklist"><b>✓</b><span>La checklist d'installation<small>À cocher avant d'ouvrir ta zone</small></span></a></li>
+ </ol>
+</div></section>
+
+<style>
+.tbl{overflow-x:auto;margin:20px 0;border:1px solid var(--line);border-radius:16px;background:var(--panel)}
+table{border-collapse:collapse;width:100%;font-size:16px}
+th{text-align:left;font:700 13px Montserrat,Arial,sans-serif;color:var(--goldink);padding:12px 16px;border-bottom:2px solid var(--gold);white-space:nowrap}
+td{padding:12px 16px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+.r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.total td{font-weight:700;background:var(--tint)}
+.box{border-radius:16px;padding:16px 18px;margin:22px 0;background:var(--tint);border-left:6px solid var(--gold)}
+.box b:first-child{display:block;font-family:Montserrat,Arial,sans-serif;margin-bottom:4px}
+.box.warn{border-left-color:#C2410C;background:light-dark(#FDEDE4,#2B1A12)}
+.box p:last-child{margin:0}
+.src{font-size:14px;color:var(--muted)}
+.src a{color:var(--goldink)}
+.stat{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;background:var(--night);color:#F3ECDB;border-radius:20px;padding:22px 24px;margin:20px 0}
+.stat b{font:800 clamp(44px,7vw,64px)/1 Montserrat,Arial,sans-serif;color:var(--gold);white-space:nowrap}
+@media(max-width:600px){table{font-size:14px}th,td{padding:9px 10px}}
+</style>
+<section class="sec chapter" id="ch1"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">1</div><div><p class="kicker">Chapitre 1</p><h2>Le business de la zone WiFi</h2></div></div>
+ <p class="lead">Une zone est rentable quand les tickets vendus paient l'abonnement internet, l'électricité et le matériel. On fait ce calcul avant d'acheter quoi que ce soit.</p>
+ <h3>Où ouvrir une zone</h3>
+ <p>Choisis un lieu où les gens restent assis plus d'une heure : campus, cantine, quartier dense, gare routière, maquis. Plus ils restent, plus ils achètent des forfaits longs.</p>
+ <h3>Fixer ses tarifs</h3>
+ <p>Un forfait d'entrée bas attire les nouveaux clients ; un forfait long les fidélise. Voici la grille réelle de la zone Bless STARLINK :</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Forfait</th><th>Valable</th><th class="r">Prix</th></tr></thead>
+  <tbody><tr><td>4 h</td><td>24 h</td><td class="r">100 F</td></tr><tr><td>24 h</td><td>24 h</td><td class="r">200 F</td></tr><tr><td>72 h</td><td>3 jours</td><td class="r">500 F</td></tr><tr><td>7 jours</td><td>7 jours</td><td class="r">900 F</td></tr><tr><td>30 jours</td><td>30 jours</td><td class="r">3 500 F</td></tr></tbody>
+ </table></div>
+ <h3>Le budget de départ</h3>
+ <p>N'importe quelle connexion convient : Starlink, fibre, box 4G/5G. Seule la source internet change vraiment le budget.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Matériel</th><th class="r">Prix indicatif</th></tr></thead>
+  <tbody>
+   <tr><td>Kit Starlink Standard (si tu choisis Starlink)</td><td class="r">≈ 400 000 F</td></tr>
+   <tr><td>Ou box 4G/5G ou fibre</td><td class="r">prix de l'opérateur</td></tr>
+   <tr><td>Routeur MikroTik hEX S</td><td class="r">≈ 75 000 F</td></tr>
+   <tr><td>Borne WiFi intérieure (ex. TP-Link EAP225)</td><td class="r">≈ 58 000 F</td></tr>
+   <tr><td>Borne WiFi extérieure (ex. EAP225-Outdoor)</td><td class="r">≈ 69 000 F</td></tr>
+   <tr><td>Câbles Cat6, fiches RJ45, onduleur</td><td class="r">selon le lieu</td></tr>
+  </tbody>
+ </table></div>
+ <p class="src">Abonnement Starlink au Bénin : environ 30 000 F par mois. Prix relevés en décembre 2026 (<a href="https://afriqueitnews.com/?p=28499">afriqueitnews</a>, <a href="https://www.jumia.ci/mlp-routeur/?official_store=1">Jumia</a>, prix Côte d'Ivoire) : vérifie-les chez ton fournisseur.</p>
+ <h3>Calculer sa rentabilité</h3>
+ <p>Exemple : une zone avec Starlink vend 20 tickets de 24 h par jour, à 200 F.</p>
+ <div class="tbl"><table>
+  <thead><tr><th>Par mois</th><th class="r">Montant</th></tr></thead>
+  <tbody>
+   <tr><td>Ventes : 20 × 200 F × 30 jours</td><td class="r">120 000 F</td></tr>
+   <tr><td>Commission de la plateforme (8 %)</td><td class="r">− 9 600 F</td></tr>
+   <tr><td>Abonnement Starlink</td><td class="r">− 30 000 F</td></tr>
+   <tr class="total"><td>Reste avant électricité</td><td class="r">80 400 F</td></tr>
+  </tbody>
+ </table></div>
+ <div class="stat"><b>7–8 mois</b><span>pour rembourser environ 600 000 F de matériel avec Starlink. Avec une box 4G, moins chère à l'achat, c'est bien plus rapide.</span></div>
+ <div class="box"><b>Exercice</b><p>Remplace les chiffres par les tiens : ton abonnement, tes prix, le nombre de clients que tu attends par jour. Le seuil à retenir : vendre assez de tickets chaque mois pour couvrir d'abord l'abonnement internet.</p></div>
+</div></section>
+
+<style>
+.fig{margin:26px 0}
+.fig img{width:100%;height:auto;border-radius:14px;border:1px solid var(--line);background:#fff}
+.fig figcaption{font-size:15px;color:var(--muted);margin-top:10px}
+.fig figcaption b{color:var(--ink)}
+.wideFig{margin:26px calc(-1 * min(9vw,120px))}
+@media(max-width:1000px){.wideFig{margin:26px 0}}
+.diag{background:var(--panel);border:1px solid var(--line);border-radius:18px;padding:18px;overflow-x:auto}
+.diag svg{display:block;width:100%;min-width:560px;height:auto}
+.diag text{font-family:Inter,Arial,sans-serif}
+ol.steps,ul.list{padding-left:1.3em;margin:0 0 1em}
+ol.steps li,ul.list li{margin-bottom:.5em}
+</style>
+<section class="sec chapter" id="ch2"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">2</div><div><p class="kicker">Chapitre 2</p><h2>Matériel et installation</h2></div></div>
+ <p class="lead">Le bon câblage compte autant que la connexion : un câble mal serti bloque toute la zone à 100 Mb/s, même avec une connexion à 300 Mb/s.</p>
+ <h3>Le schéma de branchement</h3>
+ <figure class="fig diag">
+  <svg viewBox="0 0 900 330" role="img" aria-label="Internet arrive par la box sur ether1 du MikroTik ; deux bornes WiFi sont sur ether2 et ether3 et le PC du gérant sur ether4">
+   <defs><marker id="a1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B08D1E"/></marker></defs>
+   <g fill="none" stroke="#B08D1E" stroke-width="2.5"><path d="M170 165H210" marker-end="url(#a1)"/><path d="M380 165H420" marker-end="url(#a1)"/><path d="M610 165H650V55H690" marker-end="url(#a1)"/><path d="M650 165H690" marker-end="url(#a1)"/><path d="M650 165V275H690" marker-end="url(#a1)"/></g>
+   <rect x="10" y="125" width="160" height="80" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="90" y="160" text-anchor="middle" font-weight="700" font-size="18" fill="var(--ink)">Internet</text><text x="90" y="184" text-anchor="middle" font-size="14" fill="var(--muted)">toute connexion</text>
+   <rect x="214" y="125" width="166" height="80" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="297" y="160" text-anchor="middle" font-weight="700" font-size="18" fill="var(--ink)">Box / Starlink</text><text x="297" y="184" text-anchor="middle" font-size="14" fill="var(--muted)">du fournisseur</text>
+   <rect x="424" y="115" width="186" height="100" rx="14" fill="#1C1A15"/><text x="517" y="160" text-anchor="middle" font-weight="700" font-size="19" fill="#D4AF37">MikroTik hEX</text><text x="517" y="186" text-anchor="middle" font-size="14" fill="#F3ECDB">portail + tickets</text>
+   <text x="400" y="152" text-anchor="middle" font-size="13" font-weight="600" fill="#B08D1E">ether1</text>
+   <rect x="694" y="20" width="196" height="70" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="792" y="51" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Borne WiFi 1</text><text x="792" y="73" text-anchor="middle" font-size="13" fill="var(--muted)">ether2 · clients</text>
+   <rect x="694" y="130" width="196" height="70" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="792" y="161" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Borne WiFi 2</text><text x="792" y="183" text-anchor="middle" font-size="13" fill="var(--muted)">ether3 · clients</text>
+   <rect x="694" y="240" width="196" height="70" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="792" y="271" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">PC du gérant</text><text x="792" y="293" text-anchor="middle" font-size="13" fill="var(--muted)">ether4 · administration</text>
+  </svg>
+ </figure>
+ <h3>Le matériel</h3>
+ <ul class="list">
+  <li><b>La source internet</b> : Starlink, fibre, box 4G/5G, ADSL ou faisceau radio. Compare le débit, le prix mensuel et la stabilité, puis mesure le débit réel.</li>
+  <li><b>Le routeur</b> : un MikroTik hEX suffit pour une zone moyenne. Il gère le portail, les tickets et le partage de vitesse.</li>
+  <li><b>Les bornes WiFi</b> : avec un port Gigabit, placées en hauteur, loin des murs épais.</li>
+  <li><b>Les câbles</b> : Cat5e ou Cat6, moins de 100 m, fiches RJ45 avec les 8 fils bien sertis.</li>
+  <li><b>L'électricité</b> : un onduleur ou une batterie, pour ne pas couper les clients à chaque délestage.</li>
+ </ul>
+ <h3>Régler la box</h3>
+ <ol class="steps">
+  <li>Brancher un câble entre un port LAN de la box et le port <b>ether1</b> du MikroTik. Avec Starlink, utiliser le port Ethernet du routeur Starlink, ou l'adaptateur selon le modèle.</li>
+  <li>Laisser la box en réglage normal : elle donne automatiquement une adresse au MikroTik.</li>
+  <li>Couper le WiFi de la box, ou lui mettre un mot de passe fort : sinon les clients passent sans ticket.</li>
+ </ol>
+ <h3>Régler chaque borne WiFi</h3>
+ <ol class="steps">
+  <li>Choisir le mode <b>Point d'accès</b> (Access Point), pas le mode routeur.</li>
+  <li><b>Désactiver le serveur DHCP</b> de la borne : c'est le MikroTik qui donne les adresses.</li>
+  <li>Donner le même nom de WiFi sur toutes les bornes, <b>sans mot de passe</b> : c'est la page de connexion et le ticket qui protègent l'accès.</li>
+  <li>En 2,4 GHz, régler les canaux 1, 6 et 11 sur des bornes voisines.</li>
+  <li>Changer le mot de passe d'administration de la borne, puis la brancher sur ether2 ou ether3.</li>
+ </ol>
+ <div class="box"><b>Test</b><p>Un téléphone connecté au WiFi doit recevoir une adresse en 10.5.5.x et voir la page de connexion. S'il reçoit une autre adresse, le DHCP de la borne est encore actif.</p></div>
+ <figure class="fig wideFig"><img src="img/ports.jpg" alt="Winbox, Interfaces › Ethernet : la liste des ports du routeur" loading="lazy" width="1400" height="742"><figcaption><b>Vérification dans Winbox</b> : Interfaces › Ethernet. La lettre R indique un port actif ; chaque port branché doit afficher 1 Gbps. Un port à 100 Mbps signale un câble ou une borne à remplacer.</figcaption></figure>
+</div></section>
+
+<style>
+.code{position:relative;margin:18px 0;background:#1C1A15;color:#F1E6C4;border-radius:14px;border:1px solid #3A3428}
+.code pre{margin:0;padding:18px 18px 18px 18px;overflow-x:auto;font:14.5px/1.65 'JetBrains Mono','Courier New',monospace}
+.code button{position:absolute;top:8px;right:8px;min-height:36px;padding:6px 14px;border-radius:10px;border:1px solid #4A4232;background:#2A261D;color:#F3ECDB;font:600 14px Inter,Arial,sans-serif;cursor:pointer}
+.code button:focus-visible,.cta:focus-visible,.toc a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.step{display:grid;grid-template-columns:44px minmax(0,1fr);gap:16px;margin-top:40px}
+.step .n{width:44px;height:44px;border-radius:50%;background:var(--gold);color:#1C1A15;display:grid;place-items:center;font:800 18px Montserrat,Arial,sans-serif}
+.step h3{margin:6px 0 10px}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+@media(max-width:640px){.duo{grid-template-columns:1fr}.step{grid-template-columns:1fr}.step .n{width:40px;height:40px}}
+</style>
+<section class="sec chapter" id="ch3"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">3</div><div><p class="kicker">Chapitre 3</p><h2>Configurer le MikroTik pas à pas</h2></div></div>
+ <p class="lead">Ce chapitre transforme un routeur neuf en zone WiFi avec portail de connexion, en 9 étapes. Chaque commande se colle dans le terminal de Winbox ; le bouton Copier t'évite les fautes de frappe.</p>
+ <div class="box"><b>Les noms utilisés</b><p>bridge1, dhcp_pool0, hsprof1 et wifi.di sont les noms de la zone Bless STARLINK, visibles sur les captures. Tu peux les garder ou choisir les tiens : un nom DNS court et facile à taper pour tes clients.</p></div>
+
+ <div class="step"><div class="n">1</div><div>
+  <h3>Se connecter au routeur</h3>
+  <ol class="steps"><li>Télécharger Winbox sur mikrotik.com et brancher le PC sur <b>ether4</b>.</li><li>Onglet <b>Neighbors</b> : cliquer l'adresse MAC du routeur, utilisateur <b>admin</b>, puis Connect.</li><li>Au premier lancement, choisir <b>Remove Configuration</b> pour partir d'un routeur vide.</li><li>Ouvrir <b>New Terminal</b> : c'est là qu'on colle les commandes.</li></ol>
+ </div></div>
+ <figure class="fig wideFig"><img src="img/terminal.jpg" alt="Winbox connecté au routeur, avec le terminal ouvert" loading="lazy" width="1400" height="742"><figcaption><b>Le terminal de Winbox</b>, menu à gauche. C'est ici qu'on colle chaque bloc de commandes.</figcaption></figure>
+
+ <div class="step"><div class="n">2</div><div>
+  <h3>Nom, mot de passe et mise à jour</h3>
+  <div class="code"><button type="button">Copier</button><pre>/system identity set name="MaZone-WiFi"
+/user set admin password="MotDePasseSolide2026"
+/system package update check-for-updates
+/system package update install</pre></div>
+  <p>Le routeur redémarre après la mise à jour ; reconnecte-toi avec le nouveau mot de passe.</p>
+ </div></div>
+
+ <div class="step"><div class="n">3</div><div>
+  <h3>Brancher internet sur ether1</h3>
+  <div class="code"><button type="button">Copier</button><pre>/ip dhcp-client add interface=ether1 disabled=no
+/ip firewall nat add chain=srcnat out-interface=ether1 action=masquerade
+/ip dns set servers=8.8.8.8,1.1.1.1 allow-remote-requests=yes</pre></div>
+  <p>Vérification : <b>IP › DHCP Client</b> doit afficher l'état <b>bound</b> avec une adresse.</p>
+ </div></div>
+
+ <div class="step"><div class="n">4</div><div>
+  <h3>Le réseau du gérant sur ether4</h3>
+  <div class="code"><button type="button">Copier</button><pre>/ip address add address=192.168.88.1/24 interface=ether4
+/ip pool add name=pool-admin ranges=192.168.88.10-192.168.88.50
+/ip dhcp-server add name=dhcp-admin interface=ether4 address-pool=pool-admin disabled=no
+/ip dhcp-server network add address=192.168.88.0/24 gateway=192.168.88.1 dns-server=192.168.88.1</pre></div>
+ </div></div>
+
+ <div class="step"><div class="n">5</div><div>
+  <h3>Le réseau des clients sur ether2 et ether3</h3>
+  <div class="code"><button type="button">Copier</button><pre>/interface bridge add name=bridge1
+/interface bridge port add bridge=bridge1 interface=ether2
+/interface bridge port add bridge=bridge1 interface=ether3
+/ip address add address=10.5.5.1/24 interface=bridge1
+/ip pool add name=dhcp_pool0 ranges=10.5.5.10-10.5.5.254
+/ip dhcp-server add name=dhcp1 interface=bridge1 address-pool=dhcp_pool0 lease-time=1h disabled=no
+/ip dhcp-server network add address=10.5.5.0/24 gateway=10.5.5.1 dns-server=10.5.5.1</pre></div>
+ </div></div>
+ <div class="duo">
+  <figure class="fig"><img src="img/adresses.jpg" alt="Winbox, IP › Addresses : 10.5.5.1/24 sur bridge1 et l'adresse d'ether1" loading="lazy" width="510" height="460"><figcaption><b>IP › Addresses</b> : le réseau des clients sur bridge1 ; la lettre D sur ether1 = adresse donnée par la box.</figcaption></figure>
+  <figure class="fig"><img src="img/dhcp.jpg" alt="Winbox, IP › DHCP Server : dhcp1 sur bridge1" loading="lazy" width="820" height="460"><figcaption><b>IP › DHCP Server</b> : dhcp1 distribue les adresses aux clients du pont.</figcaption></figure>
+ </div>
+
+ <div class="step"><div class="n">6</div><div>
+  <h3>Activer le hotspot (le portail captif)</h3>
+  <div class="code"><button type="button">Copier</button><pre>/ip hotspot profile add name=hsprof1 hotspot-address=10.5.5.1 dns-name=wifi.di html-directory=hotspot login-by=http-chap,http-pap
+/ip hotspot add name=hotspot1 interface=bridge1 address-pool=dhcp_pool0 profile=hsprof1 disabled=no</pre></div>
+  <p>Le routeur ajoute tout seul ses règles de redirection : un téléphone qui ouvre une page web est envoyé vers la page de connexion. <b>wifi.di</b> est l'adresse que les clients tapent pour revenir sur la page.</p>
+ </div></div>
+ <div class="duo">
+  <figure class="fig"><img src="img/servers.jpg" alt="Winbox, IP › Hotspot › Servers : hotspot1 sur bridge1" loading="lazy" width="1400" height="742"><figcaption><b>Hotspot › Servers</b> : hotspot1 tourne sur bridge1.</figcaption></figure>
+  <figure class="fig"><img src="img/profils-serveur.jpg" alt="Winbox, IP › Hotspot › Server Profiles : nom DNS wifi.di" loading="lazy" width="1400" height="742"><figcaption><b>Server Profiles</b> : le nom DNS et le dossier de la page de connexion.</figcaption></figure>
+ </div>
+
+ <div class="step"><div class="n">7</div><div>
+  <h3>Créer sa page de connexion</h3>
+  <p>La page que voit le client s'appelle <b>login.html</b>. Tu peux changer les couleurs, le logo et les prix, à condition de garder le formulaire. Les variables MikroTik à connaître :</p>
+  <div class="tbl"><table><thead><tr><th>Variable</th><th>Rôle</th></tr></thead><tbody>
+   <tr><td><code>$(link-login-only)</code></td><td>Adresse où le formulaire envoie le code</td></tr>
+   <tr><td><code>$(link-orig)</code></td><td>Page que le client voulait ouvrir</td></tr>
+   <tr><td><code>$(if error) … $(endif)</code></td><td>Affiche un message seulement en cas d'erreur</td></tr>
+   <tr><td><code>$(error)</code></td><td>Le message : code invalide, déjà utilisé, expiré</td></tr>
+  </tbody></table></div>
+  <p>Modèle minimal, un seul champ : le code sert d'identifiant et de mot de passe.</p>
+  <div class="code"><button type="button">Copier</button><pre>&lt;!DOCTYPE html&gt;
+&lt;html lang="fr"&gt;
+&lt;head&gt;
+  &lt;meta charset="utf-8"&gt;
+  &lt;meta name="viewport" content="width=device-width, initial-scale=1"&gt;
+  &lt;title&gt;Ma Zone WiFi&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+  &lt;h1&gt;Ma Zone WiFi&lt;/h1&gt;
+  $(if error)&lt;p style="color:red"&gt;$(error)&lt;/p&gt;$(endif)
+  &lt;form name="login" action="$(link-login-only)" method="post"
+        onsubmit="this.password.value = this.username.value"&gt;
+    &lt;input type="hidden" name="dst" value="$(link-orig)"&gt;
+    &lt;input type="hidden" name="popup" value="true"&gt;
+    &lt;input type="text" name="username" placeholder="Code du ticket"&gt;
+    &lt;input type="hidden" name="password"&gt;
+    &lt;button type="submit"&gt;Se connecter&lt;/button&gt;
+  &lt;/form&gt;
+  &lt;h2&gt;Acheter un ticket&lt;/h2&gt;
+  &lt;a href="LIEN_FORFAIT_24H"&gt;24 h – 200 F&lt;/a&gt;
+&lt;/body&gt;
+&lt;/html&gt;</pre></div>
+  <ol class="steps"><li>Remplacer LIEN_FORFAIT_… par les liens copiés dans Bless Ticket WiFi (chapitre 6).</li><li>Dans Winbox, ouvrir <b>Files</b> et glisser login.html et les images dans le dossier du hotspot.</li><li>Garder les fichiers légers : moins de 300 Ko au total, le routeur a peu de mémoire.</li><li>Tester : un faux code affiche l'erreur, un vrai code connecte.</li></ol>
+ </div></div>
+ <figure class="fig"><img src="img/files.jpg" alt="Winbox, Files : le dossier de la page de connexion avec login.html" loading="lazy" width="932" height="460"><figcaption><b>Files</b> : le dossier du portail (ici flash/12 cap2). En bas, l'espace libre : sur un hEX il en reste souvent très peu.</figcaption></figure>
+
+ <div class="step"><div class="n">8</div><div>
+  <h3>Laisser passer le paiement (walled garden)</h3>
+  <p>Sans cette étape, le client ne peut pas ouvrir la page de paiement puisqu'il n'est pas encore connecté.</p>
+  <div class="code"><button type="button">Copier</button><pre>/ip hotspot walled-garden add dst-host=blessticketwifi.alwaysdata.net comment="Plateforme de vente"
+/ip hotspot walled-garden add dst-host=*.alwaysdata.net</pre></div>
+  <p>Ajoute de la même façon le domaine de ta passerelle de paiement.</p>
+ </div></div>
+ <figure class="fig wideFig"><img src="img/walled.jpg" alt="Winbox, IP › Hotspot › Walled Garden : les sites autorisés avant connexion" loading="lazy" width="1400" height="742"><figcaption><b>Walled Garden</b> de la zone Bless STARLINK : la plateforme, la passerelle de paiement et WhatsApp sont autorisés avant connexion.</figcaption></figure>
+
+ <div class="step"><div class="n">9</div><div>
+  <h3>Sécuriser et sauvegarder</h3>
+  <div class="code"><button type="button">Copier</button><pre>/ip service disable telnet,ftp,www,api,api-ssl
+/ip service set winbox address=192.168.88.0/24
+/ip service set ssh address=192.168.88.0/24
+/ip hotspot ip-binding add mac-address=AA:BB:CC:DD:EE:FF type=bypassed comment="PC du gerant en WiFi"
+/system backup save name=config-initiale</pre></div>
+  <ul class="list"><li>Winbox n'est accessible que depuis le PC du gérant : un client ne peut pas entrer dans le routeur.</li><li>Remplace AA:BB:CC:DD:EE:FF par l'adresse MAC de ton PC s'il se connecte en WiFi.</li><li>Télécharge le fichier config-initiale.backup depuis Files et garde-le.</li></ul>
+ </div></div>
+ <div class="box warn"><b>Erreur fréquente</b><p>Oublier de réactiver le hotspot après une journée gratuite : tout le monde passe alors sans ticket.</p></div>
+</div></section>
+
+<section class="sec chapter" id="ch4"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">4</div><div><p class="kicker">Chapitre 4</p><h2>Les tickets</h2></div></div>
+ <p class="lead">Un ticket est un code rattaché à un profil, qui fixe la durée, la vitesse et le nombre d'appareils.</p>
+ <figure class="fig diag">
+  <svg viewBox="0 0 900 300" role="img" aria-label="Un lot de codes est créé une fois et envoyé au routeur, qui vérifie le code, et à Bless Ticket WiFi, qui le vend ; le client reçoit son code de la plateforme et le tape sur le portail">
+   <defs><marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#B08D1E"/></marker></defs>
+   <g fill="none" stroke="#B08D1E" stroke-width="2.5"><path d="M190 150H245V60H320" marker-end="url(#a2)"/><path d="M245 150V240H320" marker-end="url(#a2)"/><path d="M540 240H770V190" marker-end="url(#a2)"/><path d="M770 110V60H544" marker-end="url(#a2)"/></g>
+   <rect x="10" y="110" width="180" height="80" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="100" y="145" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Lot de codes</text><text x="100" y="168" text-anchor="middle" font-size="13" fill="var(--muted)">créé une seule fois</text>
+   <text x="252" y="140" font-size="13" font-weight="600" fill="#B08D1E">même lot</text>
+   <rect x="324" y="20" width="220" height="80" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="434" y="55" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Routeur MikroTik</text><text x="434" y="78" text-anchor="middle" font-size="13" fill="var(--muted)">vérifie le code</text>
+   <rect x="320" y="200" width="220" height="80" rx="14" fill="#1C1A15"/><text x="430" y="235" text-anchor="middle" font-weight="700" font-size="17" fill="#D4AF37">Bless Ticket WiFi</text><text x="430" y="258" text-anchor="middle" font-size="13" fill="#F3ECDB">vend un code par achat</text>
+   <rect x="680" y="110" width="200" height="80" rx="14" fill="var(--panel)" stroke="var(--line)" stroke-width="2"/><text x="780" y="145" text-anchor="middle" font-weight="700" font-size="17" fill="var(--ink)">Client</text><text x="780" y="168" text-anchor="middle" font-size="13" fill="var(--muted)">paie, puis se connecte</text>
+   <text x="560" y="230" font-size="13" font-weight="600" fill="#B08D1E">remet le code</text><text x="560" y="50" font-size="13" font-weight="600" fill="#B08D1E">tape le code</text>
+  </svg>
+ </figure>
+ <div class="box"><b>La règle d'or</b><p>Le même code doit exister dans le routeur et sur la plateforme. Sinon le client paie et son code est refusé.</p></div>
+ <h3>Étape 1 – Un profil par forfait</h3>
+ <div class="code"><button type="button">Copier</button><pre>/ip hotspot user profile add name=TICKET-4H shared-users=1 rate-limit="3M/8M"
+/ip hotspot user profile add name=TICKET-24H shared-users=1 rate-limit="3M/8M"
+/ip hotspot user profile add name=TICKET-7J shared-users=1 rate-limit="3M/8M"
+/ip hotspot user profile add name=TICKET-30J shared-users=1 rate-limit="3M/8M"</pre></div>
+ <p><b>shared-users=1</b> : un code = un seul appareil. <b>rate-limit</b> : la vitesse maximale par client (chapitre 5).</p>
+ <figure class="fig wideFig"><img src="img/profils.jpg" alt="Winbox, IP › Hotspot › User Profiles : les forfaits TICKET-3J à TICKET-30J" loading="lazy" width="1400" height="742"><figcaption><b>User Profiles</b> de la zone Bless STARLINK : chaque forfait a sa durée, 1 appareil par code et 3M/8M.</figcaption></figure>
+ <h3>Étape 2 – Générer avec Bless Ticket WiFi (conseillé)</h3>
+ <ol class="steps"><li>Dans l'espace gérant, ouvrir <b>Tickets › Générer des tickets</b>.</li><li>Choisir le forfait, la quantité (ex. 50) et la longueur du code (8).</li><li>Cliquer sur <b>Générer</b> : les codes s'ajoutent au stock du forfait.</li><li>Copier le script affiché et le coller dans le terminal Winbox : les mêmes codes sont créés dans le routeur.</li><li>Vérifier dans <b>IP › Hotspot › Users</b> que les codes apparaissent.</li></ol>
+ <figure class="fig wideFig"><img src="img/tickets.jpg" alt="Bless Ticket WiFi, page Tickets : stock par forfait, Générer et Importer" loading="lazy" width="1400" height="665"><figcaption><b>Tickets</b> : le stock par forfait en haut (un forfait à 0 en rouge), Générer à gauche, Importer à droite.</figcaption></figure>
+ <h3>Autres méthodes</h3>
+ <p><b>MikhMon</b> : utile pour imprimer des tickets à vendre au comptoir. Mode <b>Username = Password</b>, longueur 8, lettres et chiffres mélangés, puis importer la liste des codes dans la plateforme (Tickets › Importer).</p>
+ <p><b>Le terminal</b> : ce script crée 50 tickets 24 h de 8 caractères, sans lettres ambiguës.</p>
+ <div class="code"><button type="button">Copier</button><pre>:for i from=1 to=50 do={
+  :local c [:rndstr length=8 from="abcdefghjkmnpqrstuvwxyz23456789"]
+  /ip hotspot user add server=hotspot1 name=$c password=$c profile=TICKET-24H limit-uptime=1d comment="lot-24h"
+}</pre></div>
+ <div class="box warn"><b>Sécurité</b><p>Jamais de codes de 4 lettres ou de 6 chiffres : trop faciles à deviner. 8 caractères mélangés donnent plus de 1 000 milliards de combinaisons.</p></div>
+</div></section>
+
+<section class="sec chapter" id="ch5"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">5</div><div><p class="kicker">Chapitre 5</p><h2>Vitesse et partage équitable</h2></div></div>
+ <p class="lead">Sans limite, un seul client qui télécharge prend toute la connexion et la zone paraît lente pour tous. Deux réglages règlent le problème.</p>
+ <div class="cards" style="grid-template-columns:repeat(2,minmax(0,1fr))">
+  <div class="card"><h3>Une limite par client</h3><p>Par exemple 8 Mb/s en réception et 3 Mb/s en envoi, dans chaque profil.</p></div>
+  <div class="card"><h3>Une file commune</h3><p>Un peu sous le débit réel, pour partager à parts égales aux heures de pointe.</p></div>
+ </div>
+ <div class="code"><button type="button">Copier</button><pre>/ip hotspot user profile set [find] rate-limit="3M/8M"
+/queue simple add name="Zone-total" target=10.5.5.0/24 max-limit=15M/90M queue=pcq-upload-default/pcq-download-default
+/ip hotspot user profile set [find] parent-queue="Zone-total"</pre></div>
+ <p>Adapte 15M/90M au débit mesuré de ta connexion : un peu en dessous du maximum.</p>
+ <figure class="fig"><img src="img/queues.jpg" alt="Winbox, Queues : la file commune et une file à 3M/8M par client connecté" loading="lazy" width="870" height="460"><figcaption><b>Queues</b> sur la zone réelle : la file commune 15M/90M regroupe une file par client connecté, chacune limitée à 3M/8M.</figcaption></figure>
+</div></section>
+
+<section class="sec chapter" id="ch6"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">6</div><div><p class="kicker">Chapitre 6</p><h2>Vendre en ligne et encaisser par Mobile Money</h2></div></div>
+ <p class="lead">Avec Bless Ticket WiFi, le client achète depuis la page de connexion, paie avec MTN, Moov ou Celtiis, et se retrouve connecté sans rien taper.</p>
+ <div class="tbl"><table><thead><tr><th>Étape</th><th>Qui</th><th>Ce qui se passe</th></tr></thead><tbody>
+  <tr><td>1</td><td>Client</td><td>Se connecte au WiFi : la page de connexion affiche les forfaits</td></tr>
+  <tr><td>2</td><td>Client</td><td>Choisit un forfait et son opérateur, tape son numéro</td></tr>
+  <tr><td>3</td><td>Client</td><td>Valide la demande de paiement avec son code secret</td></tr>
+  <tr><td>4</td><td>Bless Ticket WiFi</td><td>Vérifie le paiement et attribue un code du stock</td></tr>
+  <tr><td>5</td><td>Routeur</td><td>Connecte le client automatiquement</td></tr>
+ </tbody></table></div>
+ <h3>Étape 1 – Ma zone</h3>
+ <p>Renseigne le nom de la zone, ton WhatsApp d'aide et l'<b>adresse de connexion du hotspot</b> : le nom DNS suivi de /login (ex. http://wifi.di/login). C'est elle qui connecte le client après paiement. Ajoute 3 ou 4 points forts et une vraie photo du lieu.</p>
+ <figure class="fig wideFig"><img src="img/zone.jpg" alt="Bless Ticket WiFi, page Ma zone : nom, WhatsApp, adresse de connexion et photo" loading="lazy" width="1400" height="665"><figcaption><b>Ma zone</b> : l'adresse de connexion doit reprendre exactement le nom DNS du hotspot.</figcaption></figure>
+ <h3>Étape 2 – Forfaits</h3>
+ <p>Un forfait par profil du routeur : nom, durée, validité, prix et badge. La colonne <b>Profil MikroTik</b> doit porter exactement le nom du profil créé au chapitre 4.</p>
+ <figure class="fig wideFig"><img src="img/forfaits.jpg" alt="Bless Ticket WiFi, page Forfaits : prix, profil MikroTik, stock et bouton Lien" loading="lazy" width="1400" height="665"><figcaption><b>Forfaits</b> : chaque ligne a son stock, son état et son bouton Lien.</figcaption></figure>
+ <h3>Étape 3 – Tickets</h3>
+ <p>Remplis le stock avec <b>Générer</b> (chapitre 4) ou <b>Importer</b> des codes déjà créés sur le routeur, un par ligne.</p>
+ <h3>Étape 4 – Copier les liens</h3>
+ <p>Sur Forfaits, le bouton <b>Lien</b> donne l'adresse de paiement du forfait et le code HTML d'un bouton prêt à coller. Le <b>Lien catalogue</b> montre tous les forfaits d'un coup.</p>
+ <figure class="fig wideFig"><img src="img/lien.jpg" alt="Bless Ticket WiFi, fenêtre Lien de paiement du forfait 24 h avec le code HTML du bouton" loading="lazy" width="1400" height="665"><figcaption><b>Lien de paiement</b> : l'adresse, le code HTML et l'aperçu du bouton.</figcaption></figure>
+ <h3>Étapes 5 à 7 – Brancher et tester</h3>
+ <ol class="steps"><li>Remplacer LIEN_FORFAIT_… dans login.html (chapitre 3, étape 7) et renvoyer le fichier dans le routeur.</li><li>Ouvrir le walled garden au domaine de la plateforme et de la passerelle (chapitre 3, étape 8).</li><li>Faire un achat test avec un vrai numéro sur le plus petit forfait : le code s'affiche, le client est connecté, la vente apparaît dans Ventes.</li></ol>
+ <figure class="fig wideFig"><img src="img/vente.jpg" alt="Page de vente Bless STARLINK vue par le client, avec la photo, les opérateurs et les forfaits" loading="lazy" width="1400" height="665"><figcaption><b>Ce que voit le client</b> : photo, points forts, opérateurs et forfaits.</figcaption></figure>
+ <h3>Les frais et l'argent</h3>
+ <div class="stat"><b>184 F</b><span>pour toi sur un ticket vendu 200 F. Le client paie le prix affiché, sans frais en plus ; la plateforme retient 8 %.</span></div>
+ <p>Retrait depuis <b>Solde et retraits</b> : minimum 2 000 F, vers MTN MoMo, Moov Money ou Celtiis Cash. Les frais d'envoi Mobile Money sont déduits du montant reçu.</p>
+ <figure class="fig wideFig"><img src="img/retraits.jpg" alt="Bless Ticket WiFi, page Solde et retraits, montants masqués" loading="lazy" width="1400" height="665"><figcaption><b>Solde et retraits</b> (montants masqués) : l'historique liste chaque vente créditée.</figcaption></figure>
+ <h3>Le service client</h3>
+ <ul class="list"><li><b>Retrouver un achat</b> : dans Ventes, cherche par téléphone, référence, ticket ou transaction. Exporter en CSV sort la liste pour la comptabilité.</li><li><b>Payé mais pas de code</b> : retrouve la vente, vérifie son statut, puis redonne le code si le paiement est confirmé.</li><li><b>Ticket perdu</b> : le client retrouve son code depuis la page de récupération de la plateforme.</li></ul>
+ <figure class="fig wideFig"><img src="img/ventes.jpg" alt="Bless Ticket WiFi, page Ventes, numéros des clients masqués" loading="lazy" width="1400" height="665"><figcaption><b>Ventes</b> (numéros masqués) : chaque tentative apparaît, même échouée, avec l'opérateur utilisé.</figcaption></figure>
+</div></section>
+
+<section class="sec chapter" id="ch7"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">7</div><div><p class="kicker">Chapitre 7</p><h2>Gérer au quotidien et à distance</h2></div></div>
+ <p class="lead">Une zone qui tourne bien se pilote en 10 minutes par jour : ventes de la veille, stock de tickets, vérification rapide du routeur.</p>
+ <h3>La routine</h3>
+ <ol class="steps"><li>Le matin : ventes de la veille, stock restant par forfait, clients connectés.</li><li>Réapprovisionner un forfait avant qu'il tombe à zéro.</li><li>Journée gratuite : ouvrir le portail à l'heure prévue, le refermer à l'heure dite, puis déconnecter les sessions gratuites.</li><li>Répondre aux clients sur WhatsApp : code refusé, connexion lente, ticket perdu.</li><li>Sauvegarder la configuration du routeur chaque semaine.</li></ol>
+ <figure class="fig wideFig"><img src="img/accueil.jpg" alt="Bless Ticket WiFi, Accueil de l'espace gérant : solde masqué, ventes, gains sur 14 jours et stock" loading="lazy" width="1400" height="665"><figcaption><b>Accueil de l'espace gérant</b>, lisible sur téléphone : solde (masqué), ventes du jour et du mois, gains sur 14 jours, stock.</figcaption></figure>
+ <h3>Le routeur depuis ton téléphone</h3>
+ <p>Active <b>Back To Home</b>, le VPN intégré de MikroTik (RouterOS 7.12 ou plus récent), puis installe l'application MikroTik sur ton téléphone. De n'importe où, active le VPN et ouvre Winbox ou MikhMon comme si tu étais sur place.</p>
+ <div class="code"><button type="button">Copier</button><pre>/ip cloud set back-to-home-vpn=enabled
+/system scheduler add name=sauvegarde-hebdo interval=7d start-time=03:00:00 on-event="/system backup save name=auto-hebdo"</pre></div>
+ <div class="box warn"><b>À ne jamais faire</b><p>Ouvrir Winbox (port 8291) ou MikhMon directement sur internet : les routeurs exposés ainsi sont attaqués en quelques heures.</p></div>
+ <h3>Les pannes fréquentes</h3>
+ <div class="tbl"><table class="stack"><thead><tr><th>Problème</th><th>Cause probable</th><th>Solution</th></tr></thead><tbody>
+  <tr><td>Tout le monde passe sans ticket</td><td>Hotspot désactivé</td><td><code>/ip hotspot enable [find]</code></td></tr>
+  <tr><td>Lent pour tous</td><td>Pas de limite par client</td><td>Limites et file commune (chapitre 5)</td></tr>
+  <tr><td>Bloqué vers 100 Mb/s</td><td>Câble 4 fils ou borne lente</td><td>Ressertir en 8 fils, changer la borne</td></tr>
+  <tr><td>Payé mais code refusé</td><td>Code absent du routeur</td><td>Même lot aux deux endroits</td></tr>
+  <tr><td>Winbox se déconnecte</td><td>PC bloqué par le portail</td><td>Mettre le PC du gérant en bypass</td></tr>
+  <tr><td>Le paiement ne s'ouvre pas</td><td>Absent du walled garden</td><td>Ajouter le domaine</td></tr>
+ </tbody></table></div>
+</div></section>
+
+<style>
+.check{list-style:none;padding:0;margin:20px 0;display:grid;gap:8px}
+.check label{display:flex;gap:14px;align-items:center;padding:14px 16px;border:1px solid var(--line);border-radius:14px;background:var(--panel);cursor:pointer;min-height:52px}
+.check input{width:24px;height:24px;accent-color:#B08D1E;flex:none}
+.check input:checked+span{color:var(--muted);text-decoration:line-through}
+.prog{font:700 16px Montserrat,Arial,sans-serif;color:var(--goldink)}
+.end{background:var(--night);color:#F3ECDB}
+.end h2{color:#FBF8F1}.end p{color:#D9D0B8}
+.end a{color:var(--gold)}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:8px;border-bottom:1px solid var(--line)}.stack td{display:flex;justify-content:space-between;gap:12px;border:0;padding:3px 12px}.stack td::before{content:attr(data-l);font-weight:600;color:var(--muted)}}
+</style>
+<section class="sec chapter" id="ch8"><div class="wrap">
+ <div class="chap-head"><div class="chap-num">8</div><div><p class="kicker">Chapitre 8</p><h2>Installer des zones pour tes clients</h2></div></div>
+ <p class="lead">Tout ce que tu as appris s'applique chez un client. La différence : la zone lui appartient, il encaisse ses ventes, et toi tu es payé pour l'installation et le suivi.</p>
+ <h3>Où trouver des clients</h3>
+ <ul class="list">
+  <li><b>Lieux où l'on attend</b> : maquis, bars, restaurants, salons de coiffure, gares routières, cliniques.</li>
+  <li><b>Lieux où l'on reste</b> : auberges, hôtels, résidences étudiantes, foyers, cybercafés.</li>
+  <li><b>Lieux qui rassemblent</b> : écoles privées, centres de formation, églises, marchés, terrains de sport.</li>
+ </ul>
+ <p>Ton meilleur argument : ta propre zone. Montre la page de vente, le tableau de bord et les ventes du jour sur ton téléphone.</p>
+
+ <h3>Ta prestation et tes prix</h3>
+ <div class="tbl"><table>
+  <thead><tr><th>Prestation</th><th>Ce qui est inclus</th><th class="r">Prix d'exemple</th></tr></thead>
+  <tbody>
+   <tr><td>Installation complète</td><td>Configuration MikroTik, réglage de 2 bornes, câblage, test</td><td class="r">75 000 F</td></tr>
+   <tr><td>Page de connexion personnalisée</td><td>Logo, couleurs et prix du client</td><td class="r">15 000 F</td></tr>
+   <tr><td>Mise en ligne des ventes</td><td>Compte Bless Ticket WiFi, forfaits, premier lot de tickets</td><td class="r">10 000 F</td></tr>
+   <tr><td>Maintenance mensuelle</td><td>Surveillance à distance, sauvegardes, tickets, dépannage</td><td class="r">10 000 F / mois</td></tr>
+   <tr><td>Déplacement de dépannage</td><td>Intervention sur place hors maintenance</td><td class="r">5 000 F</td></tr>
+  </tbody>
+ </table></div>
+ <p class="src">Montants d'exemple, à adapter à ta ville et au temps passé. Le matériel est facturé à part, au prix d'achat, ou acheté directement par le client.</p>
+ <div class="box"><b>Astuce</b><p>La maintenance mensuelle est ton vrai revenu : 10 clients à 10 000 F, c'est 100 000 F chaque mois sans nouvelle installation.</p></div>
+
+ <h3>Le déroulement chez un client</h3>
+ <ol class="steps">
+  <li><b>Visite du lieu</b> : surface à couvrir, murs, prises électriques, où poser le routeur et les bornes, quelle connexion internet.</li>
+  <li><b>Devis écrit</b> : matériel, prestations, délai, acompte.</li>
+  <li><b>Achat du matériel</b> : avec l'acompte, ou par le client sur ta liste.</li>
+  <li><b>Installation</b> : chapitres 2 à 5, puis l'achat test avec le client à côté de toi.</li>
+  <li><b>Mise en ligne des ventes</b> : chapitre 6, sur le compte du client.</li>
+  <li><b>Formation du gérant</b> : 30 minutes sur son téléphone, avec le chapitre 7.</li>
+  <li><b>Remise</b> : la fiche ci-dessous, signée, puis le solde de la facture.</li>
+ </ol>
+
+ <h3>Le devis type</h3>
+ <div class="code"><button type="button">Copier</button><pre>DEVIS – Installation zone WiFi
+Client : ______________________   Lieu : ______________________
+Date : ____ / ____ / ______
+
+MATÉRIEL (au prix d'achat)
+- Routeur MikroTik hEX S ................ _______ F
+- Bornes WiFi (x __) .................... _______ F
+- Câbles, fiches, accessoires ........... _______ F
+
+PRESTATIONS
+- Installation complète ................. _______ F
+- Page de connexion personnalisée ....... _______ F
+- Mise en ligne des ventes .............. _______ F
+
+TOTAL ................................... _______ F
+Acompte à la commande (50 %) ............ _______ F
+Maintenance mensuelle (optionnelle) ..... _______ F / mois
+
+Délai d'installation : ___ jours après l'acompte.
+Contact : ______________________</pre></div>
+
+ <h3>Ouvrir le compte de vente du client</h3>
+ <p>Chaque client a sa propre zone sur Bless Ticket WiFi, à son nom et avec <b>son</b> numéro Mobile Money pour les retraits : l'argent de ses ventes va directement chez lui, jamais chez toi. Toi, tu l'aides à remplir Ma zone, Forfaits et Tickets, puis tu lui montres comment demander un retrait.</p>
+
+ <h3>La fiche de remise au client</h3>
+ <ul class="list">
+  <li>Le mot de passe admin du routeur, <b>changé devant lui</b> ou remis sous enveloppe.</li>
+  <li>Le fichier de sauvegarde de la configuration.</li>
+  <li>Son accès à l'espace gérant Bless Ticket WiFi.</li>
+  <li>Le schéma de branchement de son lieu (chapitre 2).</li>
+  <li>Ton numéro pour le support et les conditions de la maintenance.</li>
+ </ul>
+
+ <h3>La maintenance à distance</h3>
+ <p>Avec l'accord du client, active <b>Back To Home</b> sur son routeur (chapitre 7) : tu interviens sans te déplacer. Programme une sauvegarde automatique chaque semaine et vérifie son stock de tickets chaque lundi.</p>
+ <div class="box warn"><b>Attention</b><p>Ne garde jamais l'argent ou les codes Mobile Money d'un client, et ne laisse aucun accès secret au routeur. La confiance est ce qui te ramène de nouveaux clients.</p></div>
+</div></section>
+
+<section class="sec chapter" id="checklist"><div class="wrap">
+ <p class="kicker">Avant d'ouvrir ta zone</p>
+ <h2>La checklist d'installation</h2>
+ <p class="prog" id="prog" style="margin-top:14px">0 sur 11 cochées</p>
+ <ul class="check" id="check">
+  <li><label><input type="checkbox" id="c1"><span>Débit internet mesuré et noté</span></label></li>
+  <li><label><input type="checkbox" id="c2"><span>Câbles en 8 fils, chaque port à 1 Gbps dans Winbox</span></label></li>
+  <li><label><input type="checkbox" id="c3"><span>Mot de passe admin du routeur changé</span></label></li>
+  <li><label><input type="checkbox" id="c4"><span>Hotspot actif, nom DNS et page de connexion installés</span></label></li>
+  <li><label><input type="checkbox" id="c5"><span>Profils créés, 1 appareil par code</span></label></li>
+  <li><label><input type="checkbox" id="c6"><span>Limite par client et file commune en place</span></label></li>
+  <li><label><input type="checkbox" id="c7"><span>Sites de paiement ajoutés au walled garden</span></label></li>
+  <li><label><input type="checkbox" id="c8"><span>PC du gérant en bypass</span></label></li>
+  <li><label><input type="checkbox" id="c9"><span>Tickets générés dans le routeur et dans Bless Ticket WiFi</span></label></li>
+  <li><label><input type="checkbox" id="c10"><span>Achat test réussi avec un vrai numéro</span></label></li>
+  <li><label><input type="checkbox" id="c11"><span>Sauvegarde de la configuration téléchargée</span></label></li>
+ </ul>
+ <p class="src">Tes coches restent enregistrées dans ce navigateur.</p>
+</div></section>
+
+<section class="sec end"><div class="wrap">
+ <h2>Ta première zone, la tienne ou celle d'un client, peut tourner dès cette semaine</h2>
+ <p style="margin-top:16px;font-size:18px">Une question pendant l'installation ? Écris sur WhatsApp : <b style="white-space:nowrap">+229 01 46 97 25 65</b> (<a href="https://wa.me/2290146972565">ouvrir WhatsApp</a>).</p>
+ <p style="margin:0">BLESS MAX · Bless Ticket WiFi</p>
+</div></section>
+</main>
+
+<script>
+{
+ const bar = document.getElementById('bar');
+ const links = [...document.querySelectorAll('.toc a')];
+ const secs = links.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+ const onScroll = () => {
+  const h = document.documentElement;
+  const p = h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight);
+  bar.style.width = (p * 100).toFixed(1) + '%';
+  let cur = 0;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < 140) cur = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === cur));
+ };
+ addEventListener('scroll', onScroll, {passive: true});
+ onScroll();
+
+ document.querySelectorAll('.code button').forEach(b => b.addEventListener('click', async () => {
+  const txt = b.nextElementSibling.textContent;
+  try { await navigator.clipboard.writeText(txt); b.textContent = 'Copié'; }
+  catch (e) { b.textContent = 'Sélectionne le texte'; }
+  setTimeout(() => { b.textContent = 'Copier'; }, 1800);
+ }));
+
+ const KEY = 'zone-wifi-checklist';
+ const boxes = [...document.querySelectorAll('#check input')];
+ const prog = document.getElementById('prog');
+ let saved = {};
+ try { saved = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) { saved = {}; }
+ const update = () => {
+  const n = boxes.filter(b => b.checked).length;
+  prog.textContent = n + ' sur ' + boxes.length + ' cochées' + (n === boxes.length ? ' : ta zone est prête' : '');
+ };
+ boxes.forEach(b => {
+  b.checked = !!saved[b.id];
+  b.addEventListener('change', () => {
+   saved[b.id] = b.checked;
+   try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {}
+   update();
+  });
+ });
+ update();
+
+ for (const c of document.querySelectorAll('.stack td')) {
+  const i = c.cellIndex; c.dataset.l = c.closest('table').rows[0].cells[i]?.textContent || '';
+ }
+}
+</script>
+</body>
+</html>
