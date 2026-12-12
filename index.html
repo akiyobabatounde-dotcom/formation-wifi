@@ -303,7 +303,9 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
    <div class="ops" id="opsList"></div>
    <div id="otpBox" hidden><label for="fO">Code de paiement Orange Money</label><input id="fO" name="otp" inputmode="numeric" autocomplete="one-time-code" placeholder="Ex. 1234"><div class="hint" id="otpHint"></div></div>
    <div class="hint">Une demande de paiement arrive sur ce numéro : tu tapes ton code secret pour valider. Tu ne quittes pas cette page.</div></div>
+  <div class="hint" id="viaHint" hidden>Avec ce réseau, tu vas sur la page de paiement sécurisée SasPay, qui te guide pas à pas pour valider (code ou menu « paiements en attente »). Tu reviens ici automatiquement après.</div>
   <button class="pay" type="submit" id="fB">Payer maintenant →</button>
+  <button type="button" class="linkbtn" id="spPage">Payer sur la page SasPay (toutes les méthodes)</button>
   <div class="err" id="fErr"></div>
   <a class="helpwa" id="helpWa" href="#" target="_blank" rel="noopener">💬 Besoin d'aide pour payer ? Écris-nous sur WhatsApp</a>
   <div class="wait" id="wBox" hidden></div>
@@ -358,12 +360,14 @@ const LOCAL={GN:'75 000 GNF',CD:'25 000 CDF',RW:'12 500 RWF',GH:'100 GHS',NG:'13
 function priceTxt(){ return LOCAL[sel.value]||'5 000 F CFA'; }
 const OTP_HELP={orange_ci:'Compose <b>#144*82#</b> sur ton téléphone Orange, choisis le paiement marchand et entre le code reçu ici.'};
 let otpForce=false, shownFor='';
+const VIA_PAGE=/^(orange_|moov|mixx_|togocel)/; // Orange et Moov : paiement guidé sur la page SasPay
+function viaPage(){ return direct() && VIA_PAGE.test(curNet()); }
 function direct(){ return !!NETS[sel.value]; }
 function curNet(){ return (f.querySelector('input[name=network]:checked')||{}).value||''; }
-function syncOtp(){ const n=curNet(); const on=!!OTP_HELP[n]||(otpForce&&/^orange_/.test(n)); otpBox.hidden=!on; otpIn.required=on; document.getElementById('otpHint').innerHTML=OTP_HELP[n]||'Compose le menu Orange Money de ton pays pour générer un code de paiement, puis entre-le ici.'; }
+function syncOtp(){ const n=curNet(); const on=!VIA_PAGE.test(n)&&(!!OTP_HELP[n]||(otpForce&&/^orange_/.test(n))); otpBox.hidden=!on; otpIn.required=on; document.getElementById('otpHint').innerHTML=OTP_HELP[n]||'Compose le menu Orange Money de ton pays pour générer un code de paiement, puis entre-le ici.'; }
 function renderOps(){ const c=sel.value; if(shownFor===c) return; shownFor=c; const n=NETS[c]||{}; opsList.innerHTML=Object.entries(n).map(([k,v],i)=>'<label><input type="radio" name="network" value="'+k+'"'+(i?'':' checked')+'>'+v+'</label>').join(''); otpForce=false; syncOtp(); }
-opsList.addEventListener('change',syncOtp);
-function syncOps(){ renderOps(); opsBox.hidden=!direct(); document.getElementById('fP').required=sel.value!=='XX'; document.getElementById('pxB').textContent=LOCAL[sel.value]||'5 000 F'; document.getElementById('pxS').textContent=LOCAL[sel.value]?'≈ 5 000 F CFA · paiement unique':'FCFA · paiement unique'; b.textContent=sel.value==='XX'?'Continuer sur WhatsApp →':(direct()?'Payer maintenant →':'Continuer vers le paiement →'); }
+opsList.addEventListener('change',()=>{ syncOtp(); syncOps(); });
+function syncOps(){ renderOps(); opsBox.hidden=!direct(); document.getElementById('fP').required=sel.value!=='XX'; document.getElementById('pxB').textContent=LOCAL[sel.value]||'5 000 F'; document.getElementById('pxS').textContent=LOCAL[sel.value]?'≈ 5 000 F CFA · paiement unique':'FCFA · paiement unique'; b.textContent=sel.value==='XX'?'Continuer sur WhatsApp →':(viaPage()?'Continuer vers le paiement sécurisé →':(direct()?'Payer maintenant →':'Continuer vers le paiement →')); const vh=document.getElementById('viaHint'); if(vh) vh.hidden=!viaPage(); }
 sel.addEventListener('change',syncOps); setInterval(()=>{ if(!b.disabled && wBox.hidden) syncOps(); },1500); syncOps();
 function showForm(on){ if(on&&typeof cdT!=='undefined') clearInterval(cdT); [...f.children].forEach(c=>{ if(c!==wBox && !c.hasAttribute('data-close')) c.style.display=on?'':'none'; }); wBox.hidden=on; if(on) syncOps(); }
 function waitMsg(html){ wBox.innerHTML=html; }
@@ -398,12 +402,17 @@ async function startCheckout(){
   const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({product:PRODUCT,name:f.name.value,email:f.email.value,phone:f.phone.value,country:sel.value})});
   const d=await r.json(); if(d.ok&&d.checkout_url){ location.href=d.checkout_url; return true; } throw new Error(d.error||'Erreur, réessaie.');
 }
+document.getElementById('spPage').addEventListener('click',async()=>{
+  if(!f.reportValidity()) return; if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} px('AddPaymentInfo'); sendLead(true);
+  err.textContent=''; b.disabled=true; b.textContent='Ouverture de la page de paiement…';
+  try{ await startCheckout(); }catch(x){ err.textContent=x.message||'Erreur, réessaie.'; b.disabled=false; syncOps(); }
+});
 f.addEventListener('submit',async e=>{
   e.preventDefault(); if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} px('AddPaymentInfo'); sendLead(true); clearInterval(poll); poll=null; err.textContent=''; b.disabled=true; b.textContent='Préparation du paiement…';
   try{
     if(sel.value==='XX'){ location.href=WA+encodeURIComponent('Bonjour, je veux acheter la formation Zone WiFi à 5 000 F. Je suis en dehors des pays proposés : comment je paie ?'); return; }
     if(!direct()){ await startCheckout(); return; }
-    const net=curNet(); if(!net){ await startCheckout(); return; }
+    const net=curNet(); if(!net||VIA_PAGE.test(net)){ b.textContent='Ouverture de la page de paiement…'; await startCheckout(); return; }
     const ph=f.phone.value.replace(/</g,''), pr=priceTxt();
     showForm(false); startTimer(pr,ph);
     const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({product:PRODUCT,name:f.name.value,email:f.email.value,phone:f.phone.value,country:sel.value,network:net,otp:otpBox.hidden?'':otpIn.value})});
