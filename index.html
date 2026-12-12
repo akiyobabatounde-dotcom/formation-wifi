@@ -428,5 +428,16 @@ f.addEventListener('submit',async e=>{
 });
 if(new URLSearchParams(location.search).get('paye')){ document.getElementById('thanks').classList.add('on'); try{ if(!sessionStorage.getItem('pxp')){ sessionStorage.setItem('pxp','1'); px('Purchase'); } }catch(e){ px('Purchase'); } fetch(SCRIPT_URL+'?action=check').catch(()=>{}); setTimeout(()=>fetch(SCRIPT_URL+'?action=check').catch(()=>{}),45000); }
 </script>
+<script>
+// --- Paiement via Maketou (décidé le 12/12) : tous les boutons « Payer » envoient vers la page Maketou ---
+const MAKETOU="https://blessmax-digital.mymaketou.shop/fr/products/formation-zone-wifi-lance-ta-zone-wifi-et-vends-tes-tickets-par-mobile-money";
+function goMaketou(e){ if(e){ e.preventDefault(); e.stopImmediatePropagation(); } try{ if(window.fbq) fbq('track','InitiateCheckout',{content_name:'Formation Zone WiFi',content_ids:['zone-wifi'],content_type:'product',value:5000,currency:'XOF'}); }catch(x){} setTimeout(()=>{ location.href=MAKETOU; },250); }
+document.querySelectorAll('[data-pay]').forEach(a=>{ a.setAttribute('href',MAKETOU); a.addEventListener('click',goMaketou,true); });
+if(location.hash==='#payer'){ document.getElementById('buy').classList.remove('on'); goMaketou(); }
+if(new URLSearchParams(location.search).get('achat')==='maketou'){
+  const t=document.getElementById('thanks'); t.textContent='✅ Merci pour ton achat ! Ta formation (PDF) est disponible tout de suite sur Maketou et dans l\'e-mail de confirmation (regarde aussi les spams). Un souci ? WhatsApp +229 01 46 97 25 65'; t.classList.add('on');
+  try{ if(!sessionStorage.getItem('pxm')){ sessionStorage.setItem('pxm','1'); if(window.fbq) fbq('track','Purchase',{content_name:'Formation Zone WiFi',content_ids:['zone-wifi'],content_type:'product',value:5000,currency:'XOF'}); } }catch(x){}
+}
+</script>
 </body>
 </html>
