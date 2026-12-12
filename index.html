@@ -283,6 +283,8 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
 .linkbtn{background:none;border:0;color:var(--gold);text-decoration:underline;cursor:pointer;font:inherit;font-size:.9rem;margin-top:10px}
 .flags{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
 .flags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;background:var(--panel)}
+#buy .helpwa{display:block;text-align:center;margin-top:12px;font-size:14px;font-weight:600;color:#25D366;text-decoration:none}
+#buy .helpwa:hover{text-decoration:underline}
 </style>
 <div class="modal" id="buy" role="dialog" aria-modal="true" aria-labelledby="buyT">
  <form class="box" id="buyF">
@@ -302,6 +304,7 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
    <div class="hint">Une demande de paiement arrive sur ce numéro : tu tapes ton code secret pour valider. Tu ne quittes pas cette page.</div></div>
   <button class="pay" type="submit" id="fB">Payer maintenant →</button>
   <div class="err" id="fErr"></div>
+  <a class="helpwa" id="helpWa" href="#" target="_blank" rel="noopener">💬 Besoin d'aide pour payer ? Écris-nous sur WhatsApp</a>
   <div class="wait" id="wBox" hidden></div>
  </form>
 </div>
@@ -311,13 +314,15 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
 <script>
 const WA="https://wa.me/2290146972565?text=";
 document.querySelectorAll('[data-pay]').forEach(a=>a.setAttribute('href','#payer'));
+(()=>{ const h=document.getElementById('helpWa'); if(h) h.href=WA+encodeURIComponent("Bonjour, je veux acheter la formation Zone WiFi à 5 000 F mais j'ai besoin d'aide pour payer."); })();
 document.querySelectorAll('[data-wa]').forEach(a=>{ a.href=WA+encodeURIComponent("Bonjour, je voudrais plus d'informations sur la formation Zone WiFi."); a.target='_blank'; a.rel='noopener'; });
 </script>
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBlzEiyYR0tDoOzGsFUhUH913Bvuv8FJ8ODX_6TNEdRmjjsmXkamsuiAp0ETCHXBiDVQ/exec"; // script Google de livraison
 const PRODUCT = "zone-wifi";
+function pxc(ev){ try{ if(window.fbq) fbq('trackCustom',ev,{content_name:'Formation Zone WiFi'}); }catch(e){} }
 function px(ev){ try{ if(window.fbq) fbq('track',ev,{content_name:'Formation Zone WiFi',content_ids:['zone-wifi'],content_type:'product',value:5000,currency:'XOF'}); }catch(e){} }
-let pxCheckout=false, pxDone=false;
+let pxCheckout=false, pxDone=false, pxOpen=false;
 
 // --- détection du pays ---
 const CODES={BJ:'+229',BF:'+226',CI:'+225',ML:'+223',NE:'+227',SN:'+221',TG:'+228',GN:'+224',CM:'+237',CG:'+242',GA:'+241',CD:'+243',RW:'+250',GH:'+233',NG:'+234',KE:'+254',UG:'+256',TZ:'+255',ZM:'+260'};
@@ -331,9 +336,18 @@ sel.addEventListener('change',()=>{ userPicked=true; const v=tel.value.trim(); i
 tel.addEventListener('input',()=>{ const v=tel.value.replace(/\s/g,''); for(const [c,p] of Object.entries(CODES)) if(v.startsWith(p)){ sel.value=c; break; } });
 // --- formulaire et paiement ---
 const m=document.getElementById('buy'), f=document.getElementById('buyF'), err=document.getElementById('fErr'), b=document.getElementById('fB');
-document.querySelectorAll('[data-pay]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); m.classList.add('on'); if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} setTimeout(()=>document.getElementById('fN').focus(),50); }));
+document.querySelectorAll('[data-pay]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); m.classList.add('on'); if(!pxOpen){pxOpen=true;pxc('OuvertureFormulaire');} setTimeout(()=>document.getElementById('fN').focus(),50); }));
 // lien direct vers le paiement (…/formation-wifi/#payer) : ouvre le formulaire tout de suite
-if(location.hash==='#payer'){ m.classList.add('on'); pxCheckout=true; px('InitiateCheckout'); setTimeout(()=>document.getElementById('fN').focus(),300); }
+if(location.hash==='#payer'){ m.classList.add('on'); pxOpen=true; pxc('OuvertureFormulaire'); setTimeout(()=>document.getElementById('fN').focus(),300); }
+// --- on garde le contact même si la personne ne paie pas (relances) ---
+let leadSent='', leadT=null;
+function sendLead(now){ clearTimeout(leadT); const go=()=>{ const nm=f.name.value.trim(), em=f.email.value.trim(), ph=f.phone.value.replace(/\s/g,'');
+  const okE=/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em), okP=ph.replace(/\D/g,'').length>=11; if(!okE&&!okP) return;
+  const key=nm+'|'+em+'|'+ph+'|'+sel.value; if(key===leadSent) return; leadSent=key;
+  try{ fetch(SCRIPT_URL,{method:'POST',keepalive:true,headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({action:'lead',product:PRODUCT,name:nm,email:em,phone:f.phone.value,country:sel.value})}).catch(()=>{}); }catch(x){} };
+  if(now) go(); else leadT=setTimeout(go,1500); }
+['fN','fE','fP'].forEach(id=>{ const el=document.getElementById(id); el.addEventListener('change',()=>sendLead(true)); el.addEventListener('input',()=>sendLead(false)); });
+document.addEventListener('visibilitychange',()=>{ if(document.visibilityState==='hidden') sendLead(true); });
 m.addEventListener('click',e=>{ if(e.target===m||e.target.hasAttribute('data-close')) m.classList.remove('on'); });
 document.addEventListener('keydown',e=>{ if(e.key==='Escape') m.classList.remove('on'); });
 // --- réseau Mobile Money : paiement direct dans le pays détecté ---
@@ -376,7 +390,7 @@ async function startCheckout(){
   const d=await r.json(); if(d.ok&&d.checkout_url){ location.href=d.checkout_url; return true; } throw new Error(d.error||'Erreur, réessaie.');
 }
 f.addEventListener('submit',async e=>{
-  e.preventDefault(); px('AddPaymentInfo'); clearInterval(poll); poll=null; err.textContent=''; b.disabled=true; b.textContent='Préparation du paiement…';
+  e.preventDefault(); if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} px('AddPaymentInfo'); sendLead(true); clearInterval(poll); poll=null; err.textContent=''; b.disabled=true; b.textContent='Préparation du paiement…';
   try{
     if(sel.value==='XX'){ location.href=WA+encodeURIComponent('Bonjour, je veux acheter la formation Zone WiFi à 5 000 F. Je suis en dehors des pays proposés : comment je paie ?'); return; }
     if(!direct()){ await startCheckout(); return; }
