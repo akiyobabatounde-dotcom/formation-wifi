@@ -71,8 +71,9 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
    <div class="price"><b>5 000 F</b><span>paiement unique · accès immédiat</span></div>
    <div class="btns">
     <a class="pay" data-pay href="#">Payer 5 000 F maintenant</a>
-    <a class="wa" data-wa href="#">Plus d'infos sur WhatsApp</a>
+    <a class="wa" data-wa-order href="#">Commander sur WhatsApp</a>
    </div>
+   <p class="trust">🔒 Paiement sécurisé par <b>Maketou</b> · MTN, Moov, Orange, Wave, M-Pesa, Airtel ou carte · tu reçois le PDF tout de suite après le paiement</p>
    <ul class="ticks">
     <li>Fonctionne avec n'importe quelle connexion : Starlink, fibre, box 4G/5G</li>
     <li>8 chapitres pas à pas, avec les vraies captures d'une zone qui tourne</li>
@@ -243,13 +244,15 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
 .sticky a{flex:1;min-height:50px;font-size:16px;padding:0 12px}
 @media(max-width:700px){.sticky{display:flex}body{padding-bottom:76px}}
 </style>
+<style>.trust{font-size:14px;opacity:.85;margin:12px 0 0;line-height:1.5}</style>
 <section class="band close"><div class="in">
  <h2>Ta zone WiFi peut encaisser dès la semaine prochaine</h2>
- <p>5 000 F CFA, une seule fois. Tu paies par Mobile Money depuis ton pays et la formation arrive dans ton e-mail.</p>
+ <p>5 000 F CFA, une seule fois. Tu paies par Mobile Money ou carte depuis ton pays et tu reçois la formation (PDF) tout de suite.</p>
  <div class="btns">
   <a class="pay" data-pay href="#">Payer 5 000 F maintenant</a>
-  <a class="wa" data-wa href="#">Plus d'infos sur WhatsApp</a>
+  <a class="wa" data-wa-order href="#">Commander sur WhatsApp</a>
  </div>
+ <p class="trust">🔒 Paiement sécurisé par <b>Maketou</b> · MTN, Moov, Orange, Wave, M-Pesa, Airtel ou carte · tu reçois le PDF tout de suite après le paiement</p>
  <div class="flags"><span>🇧🇯 Bénin</span><span>🇧🇫 Burkina Faso</span><span>🇨🇮 Côte d'Ivoire</span><span>🇲🇱 Mali</span><span>🇳🇪 Niger</span><span>🇸🇳 Sénégal</span><span>🇹🇬 Togo</span><span>🇬🇳 Guinée</span><span>🇨🇲 Cameroun</span><span>🇨🇬 Congo</span><span>🇬🇦 Gabon</span><span>🇨🇩 RD Congo</span><span>🇷🇼 Rwanda</span><span>🇬🇭 Ghana</span><span>🇳🇬 Nigeria</span><span>🇰🇪 Kenya</span><span>🇺🇬 Ouganda</span><span>🇹🇿 Tanzanie</span><span>🇿🇲 Zambie</span></div>
 </div></section>
 <style>
@@ -312,12 +315,13 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
  </form>
 </div>
 <footer class="foot">© 2026 BLESS MAX · BLESSMAX DIGITAL · Abomey-Calavi, Bénin · WhatsApp +229 01 46 97 25 65</footer>
-<div class="sticky"><a class="pay" data-pay href="#">Payer 5 000 F</a><a class="wa" data-wa href="#">WhatsApp</a></div>
+<div class="sticky"><a class="pay" data-pay href="#">Payer 5 000 F</a><a class="wa" data-wa-order href="#">WhatsApp</a></div>
 
 <script>
 const WA="https://wa.me/2290146972565?text=";
 document.querySelectorAll('[data-pay]').forEach(a=>a.setAttribute('href','#payer'));
 (()=>{ const h=document.getElementById('helpWa'); if(h) h.href=WA+encodeURIComponent("Bonjour, je veux acheter la formation Zone WiFi à 5 000 F mais j'ai besoin d'aide pour payer."); })();
+document.querySelectorAll('[data-wa-order]').forEach(a=>{ a.href=WA+encodeURIComponent("Bonjour, je veux commander la formation Zone WiFi à 5 000 F. Comment je paie ?"); a.target='_blank'; a.rel='noopener'; a.addEventListener('click',()=>{ try{ if(window.fbq) fbq('track','Contact',{content_name:'Formation Zone WiFi'}); }catch(x){} }); });
 document.querySelectorAll('[data-wa]').forEach(a=>{ a.href=WA+encodeURIComponent("Bonjour, je voudrais plus d'informations sur la formation Zone WiFi."); a.target='_blank'; a.rel='noopener'; });
 </script>
 <script>
