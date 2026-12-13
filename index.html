@@ -95,7 +95,7 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
     <a class="pay" data-pay href="#">Payer 5 000 F maintenant</a>
     <a class="wa" data-wa-order href="#">Rejoindre le groupe WhatsApp</a>
    </div>
-   <p class="trust">🔒 Paiement sécurisé par <b>Maketou</b> · MTN, Moov, Orange, Wave, M-Pesa, Airtel ou carte · tu reçois le PDF tout de suite après le paiement</p>
+   <p class="trust">🔒 Paiement Mobile Money sécurisé directement sur la page · MTN, Moov, Orange, Wave, M-Pesa, Airtel · si ça bloque, autre moyen en 1 clic (carte, Wave…) · formation envoyée par e-mail tout de suite</p>
    <ul class="ticks">
     <li>Fonctionne avec n'importe quelle connexion : Starlink, fibre, box 4G/5G</li>
     <li>8 chapitres pas à pas, avec les vraies captures d'une zone qui tourne</li>
@@ -270,7 +270,7 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
   <a class="pay" data-pay href="#">Payer 5 000 F maintenant</a>
   <a class="wa" data-wa-order href="#">Rejoindre le groupe WhatsApp</a>
  </div>
- <p class="trust">🔒 Paiement sécurisé par <b>Maketou</b> · MTN, Moov, Orange, Wave, M-Pesa, Airtel ou carte · tu reçois le PDF tout de suite après le paiement</p>
+ <p class="trust">🔒 Paiement Mobile Money sécurisé directement sur la page · MTN, Moov, Orange, Wave, M-Pesa, Airtel · si ça bloque, autre moyen en 1 clic (carte, Wave…) · formation envoyée par e-mail tout de suite</p>
  <div class="flags"><span>🇧🇯 Bénin</span><span>🇧🇫 Burkina Faso</span><span>🇨🇮 Côte d'Ivoire</span><span>🇲🇱 Mali</span><span>🇳🇪 Niger</span><span>🇸🇳 Sénégal</span><span>🇹🇬 Togo</span><span>🇬🇳 Guinée</span><span>🇨🇲 Cameroun</span><span>🇨🇬 Congo</span><span>🇬🇦 Gabon</span><span>🇨🇩 RD Congo</span><span>🇷🇼 Rwanda</span><span>🇬🇭 Ghana</span><span>🇳🇬 Nigeria</span><span>🇰🇪 Kenya</span><span>🇺🇬 Ouganda</span><span>🇹🇿 Tanzanie</span><span>🇿🇲 Zambie</span></div>
 </div></section>
 <style>
@@ -317,7 +317,7 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
   <label for="fN">Nom et prénom</label><input id="fN" name="name" required autocomplete="name" placeholder="Ex : Awa Sossou">
   <label for="fE">E-mail (pour recevoir la formation)</label><input id="fE" name="email" type="email" required autocomplete="email" placeholder="ton@email.com">
   <label for="fC">Ton pays</label>
-  <select id="fC" name="country" required><option value="BJ">🇧🇯 Bénin</option><option value="BF">🇧🇫 Burkina Faso</option><option value="CI">🇨🇮 Côte d'Ivoire</option><option value="ML">🇲🇱 Mali</option><option value="NE">🇳🇪 Niger</option><option value="SN">🇸🇳 Sénégal</option><option value="TG">🇹🇬 Togo</option><option value="GN">🇬🇳 Guinée</option><option value="CM">🇨🇲 Cameroun</option><option value="CG">🇨🇬 Congo</option><option value="GA">🇬🇦 Gabon</option><option value="CD">🇨🇩 RD Congo</option><option value="RW">🇷🇼 Rwanda</option><option value="GH">🇬🇭 Ghana</option><option value="NG">🇳🇬 Nigeria</option><option value="KE">🇰🇪 Kenya</option><option value="UG">🇺🇬 Ouganda</option><option value="TZ">🇹🇿 Tanzanie</option><option value="ZM">🇿🇲 Zambie</option><option value="XX">🌍 Autre pays (WhatsApp)</option></select>
+  <select id="fC" name="country" required><option value="BJ">🇧🇯 Bénin</option><option value="BF">🇧🇫 Burkina Faso</option><option value="CI">🇨🇮 Côte d'Ivoire</option><option value="ML">🇲🇱 Mali</option><option value="NE">🇳🇪 Niger</option><option value="SN">🇸🇳 Sénégal</option><option value="TG">🇹🇬 Togo</option><option value="GN">🇬🇳 Guinée</option><option value="CM">🇨🇲 Cameroun</option><option value="CG">🇨🇬 Congo</option><option value="GA">🇬🇦 Gabon</option><option value="CD">🇨🇩 RD Congo</option><option value="RW">🇷🇼 Rwanda</option><option value="GH">🇬🇭 Ghana</option><option value="NG">🇳🇬 Nigeria</option><option value="KE">🇰🇪 Kenya</option><option value="UG">🇺🇬 Ouganda</option><option value="TZ">🇹🇿 Tanzanie</option><option value="ZM">🇿🇲 Zambie</option><option value="XX">🌍 Autre pays (carte bancaire)</option></select>
   <div class="hint" id="cHint">Détecté automatiquement.</div>
   <label for="fP">Numéro Mobile Money</label><input id="fP" name="phone" type="tel" autocomplete="tel" placeholder="+229 ..." required>
   <div id="opsBox"><label>Ton réseau Mobile Money</label>
@@ -326,7 +326,7 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
    <div class="hint">Une demande de paiement arrive sur ce numéro : tu tapes ton code secret pour valider. Tu ne quittes pas cette page.</div></div>
   <div class="hint" id="viaHint" hidden>Avec ce réseau, tu vas sur la page de paiement sécurisée SasPay, qui te guide pas à pas pour valider (code ou menu « paiements en attente »). Tu reviens ici automatiquement après.</div>
   <button class="pay" type="submit" id="fB">Payer maintenant →</button>
-  <button type="button" class="linkbtn" id="spPage">Payer sur la page SasPay (toutes les méthodes)</button>
+  <button type="button" class="linkbtn" id="spPage">💳 Autres moyens de paiement (carte, Wave, Airtel…)</button>
   <div class="err" id="fErr"></div>
   <a class="helpwa" id="helpWa" href="#" target="_blank" rel="noopener">💬 Une question ? Rejoins notre groupe WhatsApp gratuit</a>
   <div class="wait" id="wBox" hidden></div>
@@ -345,6 +345,8 @@ document.querySelectorAll('[data-wa]').forEach(a=>{ a.href=WA+encodeURIComponent
 <script>
 const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBlzEiyYR0tDoOzGsFUhUH913Bvuv8FJ8ODX_6TNEdRmjjsmXkamsuiAp0ETCHXBiDVQ/exec"; // script Google de livraison
 const PRODUCT = "zone-wifi";
+const MK_URL="https://blessmax-digital.mymaketou.shop/products/formation-zone-wifi-lance-ta-zone-wifi-et-vends-tes-tickets-par-mobile-money/checkout";
+function goMk(e){ if(e&&e.preventDefault) e.preventDefault(); try{ pxc('BasculeMaketou'); }catch(x){} setTimeout(()=>{ location.href=MK_URL; },400); return false; }
 function pxc(ev){ try{ if(window.fbq) fbq('trackCustom',ev,{content_name:'Formation Zone WiFi'}); }catch(e){} }
 function px(ev){ try{ if(window.fbq) fbq('track',ev,{content_name:'Formation Zone WiFi',content_ids:['zone-wifi'],content_type:'product',value:5000,currency:'XOF'}); }catch(e){} }
 let pxCheckout=false, pxDone=false, pxOpen=false;
@@ -361,7 +363,7 @@ sel.addEventListener('change',()=>{ userPicked=true; const v=tel.value.trim(); i
 tel.addEventListener('input',()=>{ const v=tel.value.replace(/\s/g,''); for(const [c,p] of Object.entries(CODES)) if(v.startsWith(p)){ sel.value=c; break; } });
 // --- formulaire et paiement ---
 const m=document.getElementById('buy'), f=document.getElementById('buyF'), err=document.getElementById('fErr'), b=document.getElementById('fB');
-document.querySelectorAll('[data-pay]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); m.classList.add('on'); if(!pxOpen){pxOpen=true;pxc('OuvertureFormulaire');} setTimeout(()=>document.getElementById('fN').focus(),50); }));
+document.querySelectorAll('[data-pay]').forEach(a=>a.addEventListener('click',e=>{ e.preventDefault(); m.classList.add('on'); if(!pxOpen){pxOpen=true;pxc('OuvertureFormulaire');} if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} setTimeout(()=>document.getElementById('fN').focus(),50); }));
 // lien direct vers le paiement (…/formation-wifi/#payer) : ouvre le formulaire tout de suite
 if(location.hash==='#payer'){ m.classList.add('on'); pxOpen=true; pxc('OuvertureFormulaire'); setTimeout(()=>document.getElementById('fN').focus(),300); }
 // --- on garde le contact même si la personne ne paie pas (relances) ---
@@ -389,7 +391,7 @@ function curNet(){ return (f.querySelector('input[name=network]:checked')||{}).v
 function syncOtp(){ const n=curNet(); const on=!VIA_PAGE.test(n)&&(!!OTP_HELP[n]||(otpForce&&/^orange_/.test(n))); otpBox.hidden=!on; otpIn.required=on; document.getElementById('otpHint').innerHTML=OTP_HELP[n]||'Compose le menu Orange Money de ton pays pour générer un code de paiement, puis entre-le ici.'; }
 function renderOps(){ const c=sel.value; if(shownFor===c) return; shownFor=c; const n=NETS[c]||{}; opsList.innerHTML=Object.entries(n).map(([k,v],i)=>'<label><input type="radio" name="network" value="'+k+'"'+(i?'':' checked')+'>'+v+'</label>').join(''); otpForce=false; syncOtp(); }
 opsList.addEventListener('change',()=>{ syncOtp(); syncOps(); });
-function syncOps(){ renderOps(); opsBox.hidden=!direct(); document.getElementById('fP').required=sel.value!=='XX'; document.getElementById('pxB').textContent=LOCAL[sel.value]||'5 000 F'; document.getElementById('pxS').textContent=LOCAL[sel.value]?'≈ 5 000 F CFA · paiement unique':'FCFA · paiement unique'; b.textContent=sel.value==='XX'?'Continuer sur WhatsApp →':(viaPage()?'Continuer vers le paiement sécurisé →':(direct()?'Payer maintenant →':'Continuer vers le paiement →')); const vh=document.getElementById('viaHint'); if(vh) vh.hidden=!viaPage(); }
+function syncOps(){ renderOps(); opsBox.hidden=!direct(); document.getElementById('fP').required=sel.value!=='XX'; document.getElementById('pxB').textContent=LOCAL[sel.value]||'5 000 F'; document.getElementById('pxS').textContent=LOCAL[sel.value]?'≈ 5 000 F CFA · paiement unique':'FCFA · paiement unique'; b.textContent=sel.value==='XX'?'Payer par carte →':(viaPage()?'Continuer vers le paiement sécurisé →':(direct()?'Payer maintenant →':'Continuer vers le paiement →')); const vh=document.getElementById('viaHint'); if(vh) vh.hidden=!viaPage(); }
 sel.addEventListener('change',syncOps); setInterval(()=>{ if(!b.disabled && wBox.hidden) syncOps(); },1500); syncOps();
 function showForm(on){ if(on&&typeof cdT!=='undefined') clearInterval(cdT); [...f.children].forEach(c=>{ if(c!==wBox && !c.hasAttribute('data-close')) c.style.display=on?'':'none'; }); wBox.hidden=on; if(on) syncOps(); }
 function waitMsg(html){ wBox.innerHTML=html; }
@@ -401,13 +403,14 @@ function netHelp(n){
   if(/^wave/.test(n)) return 'Sur <b>Wave</b>, ouvre l\'application Wave : la demande de paiement s\'y affiche, valide-la.';
   return 'Si aucun message n\'apparaît, compose le menu '+op+' et cherche <b>« Paiements en attente »</b> pour valider. Vérifie aussi que ton solde couvre le montant.';
 }
-function waHelpBtn(){ const net=(NETS[sel.value]||{})[curNet()]||''; const href=WA+encodeURIComponent('Bonjour, j\'essaie de payer la formation Zone WiFi ('+priceTxt()+') avec '+net+' mais je n\'ai pas reçu la demande de paiement. Pouvez-vous m\'aider ?'); return '<a class="linkbtn wahelp" target="_blank" rel="noopener" href="'+href+'">💬 Je n\'ai rien reçu : payer avec l\'aide de WhatsApp</a>'; }
+function mkBtn(primary){ return '<a class="'+(primary?'pay':'linkbtn')+' mkalt" href="'+MK_URL+'" onclick="return goMk(event)">'+(primary?'💳 Payer autrement en 1 clic →':'💳 Payer autrement (carte, Wave, Airtel…)')+'</a>'; }
+function waHelpBtn(){ return mkBtn(false)+'<a class="linkbtn wahelp" target="_blank" rel="noopener" href="https://chat.whatsapp.com/JDsOKpG9jOa4FFFHyqSaCo">💬 Besoin d\'aide ? Groupe WhatsApp</a>'; }
 function startTimer(pr,ph){
   clearInterval(cdT); const C=2*Math.PI*48, T=60; let left=T;
   waitMsg('<h4>Vérifie ton opérateur et confirme le paiement</h4><p>Un message de ton opérateur va s\'afficher sur ton téléphone. Valide le paiement de <b>'+pr+'</b> avec ton <b>code secret Mobile Money</b> en moins de 1 minute.</p><div class="ring"><svg width="110" height="110"><circle class="bg" cx="55" cy="55" r="48"/><circle class="fg" id="cdC" cx="55" cy="55" r="48" stroke-dasharray="'+C+'" stroke-dashoffset="0"/></svg><b id="cdN">60</b></div><p class="st" id="wSt">Envoi de la demande au <b>'+ph+'</b>…</p><p class="hint">'+netHelp(curNet())+'</p><p class="hint">Ne ferme pas cette page : la formation part dans ton email dès que c\'est validé.</p>'+waHelpBtn());
   cdT=setInterval(()=>{ left--; const n=document.getElementById('cdN'), c=document.getElementById('cdC'); if(!n){ clearInterval(cdT); return; }
     n.textContent=Math.max(left,0); c.style.strokeDashoffset=C*(1-Math.max(left,0)/T);
-    if(left<=0){ clearInterval(cdT); const st=document.getElementById('wSt'); if(st) st.outerHTML='<p class="st late">Le temps est écoulé. Si tu as déjà validé, patiente : on vérifie ton paiement. Sinon, compose le menu Mobile Money de ton réseau (« paiements en attente ») ou réessaie.</p><button type="button" class="pay" id="rtry2">Réessayer</button>'+waHelpBtn(); const r=document.getElementById('rtry2'); if(r) r.onclick=()=>{ clearInterval(poll); poll=null; showForm(true); }; }
+    if(left<=0){ clearInterval(cdT); const st=document.getElementById('wSt'); if(st) st.outerHTML='<p class="st late">Le temps est écoulé. Si tu as déjà validé, patiente : on vérifie ton paiement. Sinon, <b>le paiement n\'est pas passé ? Paie autrement en 1 clic</b> 👇</p>'+mkBtn(true)+'<button type="button" class="linkbtn" id="rtry2">Réessayer avec Mobile Money</button><a class="linkbtn wahelp" target="_blank" rel="noopener" href="https://chat.whatsapp.com/JDsOKpG9jOa4FFFHyqSaCo">💬 Besoin d\'aide ? Groupe WhatsApp</a>'; const r=document.getElementById('rtry2'); if(r) r.onclick=()=>{ clearInterval(poll); poll=null; showForm(true); }; }
   },1000);
 }
 let poll=null;
@@ -419,20 +422,16 @@ async function checkStatus(id,t0){
   }catch(x){}
   if(Date.now()-t0>4*60*1000){ clearInterval(poll); fail('Nous n\'avons pas encore reçu la confirmation. Si tu as bien validé, la formation arrivera par email dans quelques minutes. Sinon, réessaie.'); }
 }
-function fail(msg){ clearInterval(cdT); waitMsg('<h4>Paiement non confirmé</h4><p>'+msg+'</p><button type="button" class="pay" id="rtry">Réessayer</button><br><button type="button" class="linkbtn" id="alt">Payer autrement (page SasPay)</button>'+waHelpBtn()); document.getElementById('rtry').onclick=()=>{showForm(true);}; document.getElementById('alt').onclick=()=>startCheckout(); }
+function fail(msg){ clearInterval(cdT); pxc('EchecSasPay'); waitMsg('<h4>Le paiement n\'est pas passé ?</h4><p>'+msg+'</p><p><b>Paie autrement en 1 clic</b> : Mobile Money, Wave, Airtel ou carte bancaire, et tu reçois la formation tout de suite.</p>'+mkBtn(true)+'<br><button type="button" class="linkbtn" id="rtry">Réessayer avec Mobile Money</button><a class="linkbtn wahelp" target="_blank" rel="noopener" href="https://chat.whatsapp.com/JDsOKpG9jOa4FFFHyqSaCo">💬 Besoin d\'aide ? Groupe WhatsApp</a>'); document.getElementById('rtry').onclick=()=>{showForm(true);}; }
 async function startCheckout(){
   const r=await fetch(SCRIPT_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({product:PRODUCT,name:f.name.value,email:f.email.value,phone:f.phone.value,country:sel.value})});
   const d=await r.json(); if(d.ok&&d.checkout_url){ location.href=d.checkout_url; return true; } throw new Error(d.error||'Erreur, réessaie.');
 }
-document.getElementById('spPage').addEventListener('click',async()=>{
-  if(!f.reportValidity()) return; if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} px('AddPaymentInfo'); sendLead(true);
-  err.textContent=''; b.disabled=true; b.textContent='Ouverture de la page de paiement…';
-  try{ await startCheckout(); }catch(x){ err.textContent=x.message||'Erreur, réessaie.'; b.disabled=false; syncOps(); }
-});
+document.getElementById('spPage').addEventListener('click',e=>{ sendLead(true); goMk(e); });
 f.addEventListener('submit',async e=>{
   e.preventDefault(); if(!pxCheckout){pxCheckout=true;px('InitiateCheckout');} px('AddPaymentInfo'); sendLead(true); clearInterval(poll); poll=null; err.textContent=''; b.disabled=true; b.textContent='Préparation du paiement…';
   try{
-    if(sel.value==='XX'){ location.href=WA+encodeURIComponent('Bonjour, je veux acheter la formation Zone WiFi à 5 000 F. Je suis en dehors des pays proposés : comment je paie ?'); return; }
+    if(sel.value==='XX'){ goMk(); return; }
     if(!direct()){ await startCheckout(); return; }
     const net=curNet(); if(!net||VIA_PAGE.test(net)){ b.textContent='Ouverture de la page de paiement…'; await startCheckout(); return; }
     const ph=f.phone.value.replace(/</g,''), pr=priceTxt();
@@ -444,18 +443,17 @@ f.addEventListener('submit',async e=>{
       const st=document.getElementById('wSt'); if(st) st.innerHTML='✔ Demande envoyée au <b>'+ph+'</b>. Regarde ton téléphone.';
       const t0=Date.now(); poll=setInterval(()=>checkStatus(d.payment_id,t0),4000);
     } else if(d.ok&&d.checkout_url){ location.href=d.checkout_url; return; }
-    else { showForm(true); err.textContent=d.error||'Erreur, réessaie.'; if(/otp|code/i.test(d.error||'')&&/^orange_/.test(net)){ otpForce=true; syncOtp(); err.textContent='Ce réseau demande un code de paiement : génère-le sur ton téléphone puis entre-le ci-dessus.'; } }
-  }catch(x){ if(!wBox.hidden&&!poll) showForm(true); err.textContent=x.message&&x.message!=='Failed to fetch'?x.message:'Connexion impossible. Réessaie ou écris-nous sur WhatsApp.'; }
+    else { showForm(true); err.innerHTML=(d.error||'Erreur, réessaie.').replace(/</g,'')+'<br>'+mkBtn(true); if(/otp|code/i.test(d.error||'')&&/^orange_/.test(net)){ otpForce=true; syncOtp(); err.textContent='Ce réseau demande un code de paiement : génère-le sur ton téléphone puis entre-le ci-dessus.'; } }
+  }catch(x){ if(!wBox.hidden&&!poll) showForm(true); err.innerHTML=(x.message&&x.message!=='Failed to fetch'?x.message.replace(/</g,''):'Le paiement Mobile Money ne répond pas.')+'<br>'+mkBtn(true); }
   b.disabled=false; syncOps();
 });
 if(new URLSearchParams(location.search).get('paye')){ document.getElementById('thanks').classList.add('on'); try{ if(!sessionStorage.getItem('pxp')){ sessionStorage.setItem('pxp','1'); px('Purchase'); } }catch(e){ px('Purchase'); } fetch(SCRIPT_URL+'?action=check').catch(()=>{}); setTimeout(()=>fetch(SCRIPT_URL+'?action=check').catch(()=>{}),45000); }
 </script>
 <script>
-// --- Paiement via Maketou (décidé le 12/12) : tous les boutons « Payer » envoient vers la page Maketou ---
+// --- Maketou : retour après achat (?achat=maketou) ---
 const MAKETOU="https://blessmax-digital.mymaketou.shop/products/formation-zone-wifi-lance-ta-zone-wifi-et-vends-tes-tickets-par-mobile-money/checkout";
 function goMaketou(e){ if(e){ e.preventDefault(); e.stopImmediatePropagation(); } try{ if(window.fbq) fbq('track','InitiateCheckout',{content_name:'Formation Zone WiFi',content_ids:['zone-wifi'],content_type:'product',value:5000,currency:'XOF'}); }catch(x){} setTimeout(()=>{ location.href=MAKETOU; },700); }
-document.querySelectorAll('[data-pay]').forEach(a=>{ a.setAttribute('href',MAKETOU); a.addEventListener('click',goMaketou,true); });
-if(location.hash==='#payer'){ document.getElementById('buy').classList.remove('on'); goMaketou(); }
+// (13/12) SasPay en premier : les boutons « Payer » ouvrent le paiement Mobile Money sur la page ; Maketou sert de secours (goMk)
 if(new URLSearchParams(location.search).get('achat')==='maketou'){
   const t=document.getElementById('thanks'); t.textContent='✅ Merci pour ton achat ! Ta formation (PDF) est disponible tout de suite sur Maketou et dans l\'e-mail de confirmation (regarde aussi les spams). Un souci ? Écris-nous dans le groupe WhatsApp Business Zone WiFi Afrique'; t.classList.add('on');
   try{ if(!sessionStorage.getItem('pxm')){ sessionStorage.setItem('pxm','1'); if(window.fbq) fbq('track','Purchase',{content_name:'Formation Zone WiFi',content_ids:['zone-wifi'],content_type:'product',value:5000,currency:'XOF'}); } }catch(x){}
