@@ -60,14 +60,36 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
 .phone img{border-radius:20px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 30%}
 .tag{position:absolute;left:-18px;bottom:-18px;background:#FBF8F1;color:#1C1A15;border-radius:14px;padding:12px 16px;font-size:15px;box-shadow:0 10px 30px -10px #000;max-width:230px}
 .tag b{display:block;font:800 16px Montserrat,Arial,sans-serif}
+.hero .g{grid-template-areas:"a v" "b v";grid-template-rows:auto auto;row-gap:0;align-items:start}
+.ha{grid-area:a}.hb{grid-area:b}.hv{grid-area:v;align-self:center}
+.hvq{font:800 clamp(22px,2.6vw,28px)/1.15 Montserrat,Arial,sans-serif;color:var(--gold);margin:0 0 12px}
+.vis{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.vis figure{margin:0;background:#2A261D;border-radius:14px;overflow:hidden;border:1px solid #3A3428}
+.vis img{width:100%;height:auto;aspect-ratio:4/3;object-fit:cover}
+.vis figcaption{padding:8px 10px;font:700 13px/1.25 Inter,Arial,sans-serif;color:#F3ECDB;display:flex;gap:8px;align-items:center}
+.vis figcaption b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--gold);color:#1C1A15;font:800 12px/22px Montserrat,Arial,sans-serif;text-align:center}
+.hvc{display:block;margin-top:12px;color:#FBF8F1;font:800 16px Montserrat,Arial,sans-serif;text-decoration:underline;text-decoration-color:var(--gold);text-underline-offset:4px}
+@media(max-width:820px){.hero .g{grid-template-areas:"a" "v" "b";grid-template-rows:auto;row-gap:22px}.hv{margin:0}.vis{gap:8px}.vis figcaption{font-size:12px;padding:7px 8px}}
 @media(max-width:820px){.hero .g{grid-template-columns:1fr}.phone{margin:0 auto;max-width:340px}.tag{left:8px}}
 </style>
 <header class="hero band">
  <div class="in g">
-  <div>
+  <div class="ha">
    <p class="brand">BLESS MAX · Formation</p>
    <h1>Lance ta zone WiFi <span>ou installe-la pour les autres</span></h1>
-   <p class="sub">Apprends à monter une zone WiFi payante avec MikroTik, des tickets et le paiement Mobile Money. Pour ta propre zone, ou pour en faire un métier.</p>
+   </div>
+  <div class="hv">
+   <p class="hvq">Tu veux savoir faire tout ça&nbsp;?</p>
+   <div class="vis">
+    <figure><img src="img/v-materiel.jpg" alt="Illustration : routeur MikroTik relié à une antenne WiFi sur le toit" width="800" height="600"><figcaption><b>1</b> Le routeur MikroTik et l'antenne</figcaption></figure>
+    <figure><img src="img/v-mikrotik.jpg" alt="Capture réelle de Winbox : les profils de tickets du hotspot MikroTik" width="800" height="600"><figcaption><b>2</b> La configuration MikroTik</figcaption></figure>
+    <figure><img src="img/v-portail.jpg" alt="La vraie page de connexion de la zone Bless STARLINK" width="800" height="600"><figcaption><b>3</b> Ta page de connexion</figcaption></figure>
+    <figure><img src="img/v-paiement.jpg" alt="Exemple de parcours : le client choisit son forfait et paie par Mobile Money" width="800" height="600"><figcaption><b>4</b> Le paiement Mobile Money</figcaption></figure>
+   </div>
+   <a class="hvc" data-pay href="#">👉 Prends cette formation : tout est expliqué pas à pas</a>
+  </div>
+  <div class="hb">
+<p class="sub">Apprends à monter une zone WiFi payante avec MikroTik, des tickets et le paiement Mobile Money. Pour ta propre zone, ou pour en faire un métier.</p>
    <div class="price"><b>5 000 F</b><span>paiement unique · accès immédiat</span></div>
    <div class="btns">
     <a class="pay" data-pay href="#">Payer 5 000 F maintenant</a>
@@ -80,10 +102,6 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
     <li>Installateur : environ 100 000 F par zone installée (exemple de prix)</li>
     <li>Paiement Mobile Money dans plus de 19 pays d'Afrique : Orange, MTN, Moov, Wave, Airtel…</li>
    </ul>
-  </div>
-  <div class="phone">
-   <img src="img/photo.jpg" alt="Une cliente sourit en regardant son téléphone dans une rue animée" width="484" height="212">
-   <div class="tag"><b>Connecte-toi en 30 secondes</b>Ce que tes clients verront sur leur téléphone.</div>
   </div>
  </div>
 </header>
