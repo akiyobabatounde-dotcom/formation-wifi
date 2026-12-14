@@ -62,6 +62,16 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
 .phone img{border-radius:20px;width:100%;aspect-ratio:4/5;object-fit:cover;object-position:40% 30%}
 .tag{position:absolute;left:-18px;bottom:-18px;background:#FBF8F1;color:#1C1A15;border-radius:14px;padding:12px 16px;font-size:15px;box-shadow:0 10px 30px -10px #000;max-width:230px}
 .tag b{display:block;font:800 16px Montserrat,Arial,sans-serif}
+.hoff{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:4px 0 10px}
+.ho{display:flex;flex-direction:column;border:1px solid #3A3428;border-radius:18px;padding:16px;background:#24211A}
+.ho.hi{border:2px solid var(--gold);background:#2A2412}
+.hol{font:700 13px Montserrat,Arial,sans-serif;color:#D9D0B8;margin:0 0 6px;min-height:22px}
+.badge{display:inline-block;background:var(--gold);color:#1C1A15;border-radius:999px;padding:3px 10px;font:800 12px Montserrat,Arial,sans-serif}
+.hop{font:800 clamp(30px,3.6vw,40px)/1 Montserrat,Arial,sans-serif;color:var(--gold);margin:0 0 6px;white-space:nowrap}
+.hod{font-size:14px;color:#D9D0B8;margin:0 0 14px;flex:1;line-height:1.4}
+.ho .pay{width:100%;min-height:50px;padding:6px 12px;font-size:16px;text-align:center;line-height:1.2}
+.hcmp{display:inline-block;margin-top:10px;color:var(--gold);font:700 15px Inter,Arial,sans-serif;text-decoration:underline;text-underline-offset:3px}
+@media(max-width:420px){.hoff{grid-template-columns:1fr}}
 .hero .g{grid-template-areas:"a v" "b v";grid-template-rows:auto auto;row-gap:0;align-items:start}
 .ha{grid-area:a}.hb{grid-area:b}.hv{grid-area:v;align-self:center}
 .hvq{font:800 clamp(22px,2.6vw,28px)/1.15 Montserrat,Arial,sans-serif;color:var(--gold);margin:0 0 12px}
@@ -92,12 +102,22 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
   </div>
   <div class="hb">
 <p class="sub">Apprends à monter une zone WiFi payante avec MikroTik, des tickets et le paiement Mobile Money. Pour ta propre zone, ou pour en faire un métier.</p>
-   <div class="price"><b>5 000 F</b><span>paiement unique · accès immédiat</span></div>
-   <div class="btns">
-    <a class="pay" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Payer 5 000 F maintenant</a>
-    <a class="pay2" href="#offres">Avec accompagnement : 30 000 F</a>
-    <a class="soucis" data-wa-order href="#">Un souci pour le paiement ? Contacte-nous</a>
+   <div class="hoff">
+    <div class="ho">
+     <p class="hol">Formation</p>
+     <p class="hop">5 000 F</p>
+     <p class="hod">Je me lance seul · accès immédiat au guide</p>
+     <a class="pay" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Payer 5 000 F</a>
+    </div>
+    <div class="ho hi">
+     <p class="hol"><span class="badge">Offre complète</span></p>
+     <p class="hop">30 000 F</p>
+     <p class="hod">La formation + on installe ta première zone avec toi</p>
+     <a class="pay" data-pay="30k" data-wait="Réserver l'offre complète (30 000 F)" href="#offres">Payer 30 000 F</a>
+    </div>
    </div>
+   <div class="btns"><a class="soucis" data-wa-order href="#">Un souci pour le paiement ? Contacte-nous</a></div>
+   <a class="hcmp" href="#offres">Comparer les deux offres ↓</a>
    <p class="trust">🔒 Paiement sécurisé sur Chariow · Mobile Money ou carte bancaire depuis ton pays · formation (PDF) disponible tout de suite après le paiement</p>
    <ul class="ticks">
     <li>Fonctionne avec n'importe quelle connexion : Starlink, fibre, box 4G/5G</li>
@@ -200,21 +220,50 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
 <style>
 .get{background:var(--night);color:#F3ECDB}
 .get h2{color:#FBF8F1}.get .kick{color:var(--gold)}
-.get .g{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px;margin-top:28px}
-.item{border:1px solid #3A3428;border-radius:18px;padding:20px;background:#24211A}
-.item h3{color:var(--gold);font-size:18px;margin-bottom:6px}.item p{margin:0;color:#D9D0B8;font-size:15px}
+.get .sub2{color:#D9D0B8;margin:14px 0 0;max-width:40em}
+.cmp{margin-top:28px;border:1px solid #3A3428;border-radius:20px;overflow:hidden;background:#1D1A14}
+.cmp table{width:100%;border-collapse:collapse;font-size:16px}
+.cmp th,.cmp td{padding:14px 16px;border-bottom:1px solid #3A3428;text-align:left;vertical-align:middle}
+.cmp thead th{font:800 15px Montserrat,Arial,sans-serif;color:#FBF8F1;background:#24211A}
+.cmp thead th.c,.cmp td{text-align:center;width:22%}
+.cmp tbody th{font-weight:600;color:#F3ECDB}
+.cmp .hi{background:#2A2412}
+.cmp thead th.hi{color:var(--gold)}
+.cmp .y{color:var(--gold);font:800 20px Montserrat,Arial,sans-serif}.cmp .n{color:#6E6655}
+.cmp tbody tr:last-child th,.cmp tbody tr:last-child td{border-bottom:0}
+.cmp .pr{display:block;font:800 clamp(22px,2.6vw,30px)/1.1 Montserrat,Arial,sans-serif;color:var(--gold);margin-top:4px;white-space:nowrap}
+.cmp .tag2{display:block;font:700 12px Inter,Arial,sans-serif;color:#D9D0B8;margin-top:4px}
+.cmpb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;margin-top:18px}
+.cmpb .pay{width:100%;text-align:center;line-height:1.2;padding:6px 16px}
+.cmpn{font-size:14px;color:#B9B09A;margin:14px 0 0}
+@media(max-width:620px){.cmp table{font-size:14px}.cmp th,.cmp td{padding:11px 10px}.cmp thead th.c,.cmp td{width:24%}.cmpb{grid-template-columns:1fr}}
 </style>
-<section class="band get"><div class="in">
+<section class="band get" id="offres"><div class="in">
  <p class="kick">Ce que tu reçois</p>
- <h2>Tout pour passer à l'action le jour même</h2>
- <div class="g">
-  <div class="item"><h3>L'ebook complet</h3><p>Facile à lire sur téléphone, avec sommaire cliquable.</p></div>
-  <div class="item"><h3>La présentation</h3><p>33 slides pour réviser ou présenter.</p></div>
-  <div class="item"><h3>Les commandes</h3><p>Chaque réglage MikroTik, prêt à copier-coller.</p></div>
-  <div class="item"><h3>Le devis type</h3><p>Pour proposer tes installations à tes clients.</p></div>
-  <div class="item"><h3>La checklist</h3><p>11 points à cocher avant d'ouvrir ta zone.</p></div>
-  <div class="item"><h3>L'aide WhatsApp</h3><p>Tu bloques à une étape ? Tu écris, on t'aide.</p></div>
+ <h2>Deux offres : seul avec la formation, ou accompagné jusqu'à ta première zone</h2>
+ <p class="sub2">Avec la formation, tu as tout pour faire toi-même. Avec l'offre complète, on installe ta première zone avec toi, à distance, où que tu sois en Afrique.</p>
+ <div class="cmp"><table>
+  <thead><tr><th scope="col">Ce qui est inclus</th><th scope="col" class="c">Formation<span class="pr">5 000 F</span></th><th scope="col" class="c hi">Offre complète<span class="pr">30 000 F</span></th></tr></thead>
+  <tbody>
+    <tr><th scope="row">L'ebook complet : 8 chapitres pas à pas (PDF)</th><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><th scope="row">La présentation : 33 slides pour réviser</th><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><th scope="row">Les commandes MikroTik prêtes à copier-coller</th><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><th scope="row">Le devis type et la checklist des 11 points</th><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><th scope="row">L'aide WhatsApp si tu bloques à une étape</th><td class="y">✓</td><td class="y">✓</td></tr>
+    <tr><th scope="row">Un appel de démarrage de 30 min sur WhatsApp et la liste exacte du matériel à acheter</th><td class="n">—</td><td class="y">✓</td></tr>
+    <tr><th scope="row">La configuration de ton routeur MikroTik à distance (hotspot, profils, limites)</th><td class="n">—</td><td class="y">✓</td></tr>
+    <tr><th scope="row">Ta page de connexion personnalisée (logo, nom du WiFi, forfaits)</th><td class="n">—</td><td class="y">✓</td></tr>
+    <tr><th scope="row">Tes tickets et forfaits prêts à vendre, avec le paiement Mobile Money automatique</th><td class="n">—</td><td class="y">✓</td></tr>
+    <tr><th scope="row">Un test complet ensemble, puis 30 jours de suivi sur WhatsApp</th><td class="n">—</td><td class="y">✓</td></tr>
+  </tbody>
+ </table></div>
+ <div class="cmpb">
+  <a class="pay" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Payer 5 000 F · Formation</a>
+  <a class="pay" data-pay="30k" data-wait="Réserver l'offre complète (30 000 F)" href="#offres">Payer 30 000 F · Offre complète</a>
  </div>
+ <p class="cmpn">Offre complète : le matériel (routeur, antenne, câbles), la connexion internet et les frais de la solution de paiement ne sont pas inclus. Elle couvre une seule zone (un routeur).</p>
+ <p class="trust" style="color:#D9D0B8">🔒 Paiement sécurisé sur Chariow · Mobile Money ou carte bancaire depuis ton pays · formation (PDF) disponible tout de suite après le paiement</p>
+ <div class="btns" style="margin-top:6px"><a class="soucis" data-wa-order href="#">Un souci pour le paiement ? Contacte-nous</a></div>
 </div></section>
 
 <style>
@@ -228,47 +277,10 @@ fbq('track','ViewContent',{content_name:'Formation Zone WiFi',content_ids:['zone
    <p class="kick">Le formateur</p>
    <h2>Une méthode tirée d'une vraie zone qui vend</h2>
    <p style="margin-top:16px">Je suis <b>Maxime AKIYO</b>, fondateur de BLESS MAX et de la zone <b>Bless STARLINK</b> à Abomey-Calavi. Tout ce que j'enseigne vient de ma propre installation : mon routeur, mes tickets, ma page de vente. Les captures de la formation sont les miennes.</p>
-   <div class="btns" style="margin-top:10px"><a class="pay" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Payer 5 000 F</a></div>
+   <div class="btns" style="margin-top:10px"><a class="pay" href="#offres">Choisir mon offre</a></div>
   </div>
   <img src="img/vente.jpg" alt="La vraie page de vente de la zone Bless STARLINK, avec les opérateurs MTN, Moov et Celtiis" loading="lazy" width="1400" height="665">
  </div>
-</div></section>
-
-<style>
-.offres{background:var(--bg)}
-.offres .g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:28px;align-items:stretch}
-.of{display:flex;flex-direction:column;border-radius:22px;padding:clamp(22px,3vw,32px);background:var(--panel);border:1px solid var(--line)}
-.of.hi{background:var(--night);color:#F3ECDB;border:2px solid var(--gold)}
-.of .lbl{font:700 14px Montserrat,Arial,sans-serif;color:var(--goldink);margin:0 0 8px}.of.hi .lbl{color:var(--gold)}
-.of h3{font-size:24px;margin-bottom:10px}.of.hi h3{color:#FBF8F1}
-.of .px{font:800 clamp(36px,4.4vw,46px)/1 Montserrat,Arial,sans-serif;color:var(--goldink);margin:6px 0 4px;white-space:nowrap}.of.hi .px{color:var(--gold)}
-.of .once{font-size:15px;color:var(--muted);margin-bottom:16px}.of.hi .once{color:#D9D0B8}
-.of ul{list-style:none;padding:0;margin:0 0 22px;display:grid;gap:8px;flex:1}
-.of li{display:flex;gap:10px;font-size:16px}.of li::before{content:"✓";flex:none;font-weight:800;color:var(--goldink)}.of.hi li::before{color:var(--gold)}
-.of .pay,.of .pay2{width:100%}
-@media(max-width:760px){.offres .g{grid-template-columns:1fr}}
-</style>
-<section class="band offres" id="offres"><div class="in">
- <p class="kick">Choisis ta formule</p>
- <h2>Seul avec la formation, ou accompagné jusqu'à ta première zone</h2>
- <div class="g">
-  <div class="of">
-   <p class="lbl">Formation</p>
-   <h3>Je me lance seul</h3>
-   <p class="px">5 000 F</p><p class="once">CFA · paiement unique · accès immédiat</p>
-   <ul><li>L'ebook complet : 8 chapitres pas à pas</li><li>La présentation, les commandes MikroTik, le devis type et la checklist</li><li>L'aide WhatsApp si tu bloques à une étape</li></ul>
-   <a class="pay" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Payer 5 000 F</a>
-  </div>
-  <div class="of hi">
-   <p class="lbl">Offre complète</p>
-   <h3>Formation + accompagnement</h3>
-   <p class="px">30 000 F</p><p class="once">CFA · paiement unique</p>
-   <ul><li>Toute la formation à 5 000 F</li><li>Un accompagnement pour installer ta première zone WiFi</li><li>Idéal si tu n'as jamais configuré de MikroTik</li></ul>
-   <a class="pay" data-pay="30k" href="#offres">Payer 30 000 F</a>
-  </div>
- </div>
- <p class="trust" style="margin-top:18px">🔒 Paiement sécurisé sur Chariow · Mobile Money ou carte bancaire depuis ton pays · formation (PDF) disponible tout de suite après le paiement</p>
- <div class="btns" style="margin-top:6px"><a class="soucis" data-wa-order href="#">Un souci pour le paiement ? Contacte-nous</a></div>
 </div></section>
 
 <style>
@@ -301,7 +313,7 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
 .soucis{flex-basis:100%;font-size:13px;color:inherit;opacity:.6;text-decoration:underline;text-underline-offset:3px;margin-top:2px}.soucis:hover{opacity:.9}
 .sticky{position:fixed;left:0;right:0;bottom:0;z-index:20;display:none;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:color-mix(in srgb,var(--night) 94%,transparent);backdrop-filter:blur(8px)}
 .sticky a{flex:1;min-height:50px;font-size:16px;padding:0 12px}
-.sticky .pay2{font-size:14px;line-height:1.2}
+.sticky .pay2,.sticky .pay{font-size:14px;line-height:1.2;text-align:center}
 @media(max-width:700px){.sticky{display:flex}body{padding-bottom:76px}}
 </style>
 <style>.trust{font-size:14px;opacity:.85;margin:12px 0 0;line-height:1.5}</style>
@@ -309,8 +321,8 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
  <h2>Ta zone WiFi peut encaisser dès la semaine prochaine</h2>
  <p>5 000 F CFA pour la formation, ou 30 000 F CFA avec l'accompagnement pour installer ta première zone. Tu paies une seule fois, par Mobile Money ou carte depuis ton pays.</p>
  <div class="btns">
-  <a class="pay" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Payer 5 000 F maintenant</a>
-  <a class="pay2" data-pay="30k" href="#offres">Formation + accompagnement : 30 000 F</a>
+  <a class="pay2" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Formation : 5 000 F</a>
+  <a class="pay" data-pay="30k" data-wait="Réserver l'offre complète (30 000 F)" href="#offres">Offre complète : 30 000 F</a>
   <a class="soucis" data-wa-order href="#">Un souci pour le paiement ? Contacte-nous</a>
  </div>
  <p class="trust">🔒 Paiement sécurisé sur Chariow · Mobile Money ou carte bancaire depuis ton pays · formation (PDF) disponible tout de suite après le paiement</p>
@@ -349,7 +361,7 @@ details p{padding:0 20px 18px;margin:0;color:var(--muted)}
 .flags span{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:14px;font-weight:600;background:var(--panel)}
 </style>
 <footer class="foot">© 2026 BLESS MAX · BLESSMAX DIGITAL · Abomey-Calavi, Bénin · <a href="https://chat.whatsapp.com/JDsOKpG9jOa4FFFHyqSaCo" target="_blank" rel="noopener" style="color:inherit">Groupe WhatsApp</a></footer>
-<div class="sticky"><a class="pay" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Payer 5 000 F</a><a class="pay2" data-pay="30k" href="#offres">+ Accompagnement 30 000 F</a></div>
+<div class="sticky"><a class="pay2" data-pay="5k" href="https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout">Formation 5 000 F</a><a class="pay" data-pay="30k" data-wait="Offre complète 30 000 F" href="#offres">Offre complète 30 000 F</a></div>
 
 <script>
 const WA="https://wa.me/2290146972565?text=";
@@ -367,7 +379,7 @@ function initCheckout(k){ const o=CHARIOW[k]; if(!o) return; try{ if(window.fbq)
 document.querySelectorAll('[data-pay]').forEach(a=>{
   const k=a.getAttribute('data-pay'); if(!CHARIOW[k]) return;
   if(CHARIOW[k].url) a.href=CHARIOW[k].url;
-  else if(a.closest('.of')){ a.href=WA_HELP; a.target='_blank'; a.rel='noopener'; a.textContent='Réserver l\'accompagnement (30 000 F)'; } // en attendant le lien Chariow
+  else { a.href=WA_HELP; a.target='_blank'; a.rel='noopener'; if(a.dataset.wait) a.textContent=a.dataset.wait; } // en attendant le lien Chariow
   a.addEventListener('click',e=>{ if(!CHARIOW[k].url) return; e.preventDefault(); initCheckout(k); setTimeout(()=>{ location.href=CHARIOW[k].url; },300); });
 });
 // lien direct vers le paiement (…/formation-wifi/#payer ou #payer30) : va tout de suite sur Chariow
