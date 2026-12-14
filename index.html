@@ -374,7 +374,7 @@ document.querySelectorAll('[data-wa]').forEach(a=>{ a.href=WA+encodeURIComponent
 // --- Paiement Chariow (14/12) : SasPay et Maketou retirés ---
 const CHARIOW={
   '5k':{url:'https://evlugzim.mychariow.shop/prd_lp5xdl3o/checkout',value:5000,name:'Formation Zone WiFi'},
-  '30k':{url:'',value:30000,name:'Formation Zone WiFi + accompagnement'} // lien Chariow de l'offre à 30 000 F à coller ici
+  '30k':{url:'https://evlugzim.mychariow.shop/prd_25duebpa/checkout',value:30000,name:'Formation Zone WiFi + accompagnement'}
 };
 const WA_HELP="https://chat.whatsapp.com/JDsOKpG9jOa4FFFHyqSaCo";
 function initCheckout(k){ const o=CHARIOW[k]; if(!o) return; try{ if(window.fbq) fbq('track','InitiateCheckout',{content_name:o.name,content_ids:['zone-wifi-'+k],content_type:'product',value:o.value,currency:'XOF'}); }catch(x){} }
