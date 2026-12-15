@@ -377,7 +377,7 @@ const CHARIOW={
   '30k':{url:'https://evlugzim.mychariow.shop/prd_25duebpa/checkout',value:30000,name:'Formation Zone WiFi + accompagnement'}
 };
 const WA_HELP="https://chat.whatsapp.com/JDsOKpG9jOa4FFFHyqSaCo";
-function initCheckout(k){ const o=CHARIOW[k]; if(!o) return; try{ if(window.fbq) fbq('track','InitiateCheckout',{content_name:o.name,content_ids:['zone-wifi-'+k],content_type:'product',value:o.value,currency:'XOF'}); }catch(x){} }
+function initCheckout(k){ const o=CHARIOW[k]; if(!o) return; try{ if(window.fbq) fbq('trackCustom','ClicPaiementChariow',{offre:k}) }catch(x){} }
 document.querySelectorAll('[data-pay]').forEach(a=>{
   const k=a.getAttribute('data-pay'); if(!CHARIOW[k]) return;
   if(CHARIOW[k].url) a.href=CHARIOW[k].url;
